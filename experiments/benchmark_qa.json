@@ -334,13 +334,19 @@
     },
     {
       "id": "q19b",
-      "gold_source": "19",
+      "gold_source": [
+        "19",
+        "08"
+      ],
       "question": "RNN 在训练时会遇到什么困难？",
       "note": "RNN 训练"
     },
     {
       "id": "q20a",
-      "gold_source": "19",
+      "gold_source": [
+        "19",
+        "08"
+      ],
       "question": "LSTM 和 GRU 是怎么缓解梯度消失问题的？",
       "note": "LSTM/GRU"
     },
@@ -358,13 +364,19 @@
     },
     {
       "id": "q23a",
-      "gold_source": "23",
+      "gold_source": [
+        "23",
+        "24"
+      ],
       "question": "Seq2seq 模型的编码器和解码器分别做什么？",
       "note": "Seq2seq"
     },
     {
       "id": "q23b",
-      "gold_source": "23",
+      "gold_source": [
+        "23",
+        "24"
+      ],
       "question": "为什么机器翻译这类任务需要注意力机制？",
       "note": "NMT/注意力"
     },

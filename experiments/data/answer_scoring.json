@@ -1,24 +1,24 @@
 {
   "rag": {
     "n": 63,
-    "grounded_gold_mean": 0.2944,
-    "grounded_gold_median": 0.2857,
+    "grounded_gold_mean": 0.299,
+    "grounded_gold_median": 0.2895,
     "cited_count": 56,
     "cite_precision": 0.9821,
     "cite_attempt_rate": 0.8889
   },
   "pure_llm": {
     "n": 63,
-    "grounded_gold_mean": 0.0427,
-    "grounded_gold_median": 0.0377,
+    "grounded_gold_mean": 0.0438,
+    "grounded_gold_median": 0.0392,
     "cited_count": 6,
     "cite_precision": 0.0,
     "cite_attempt_rate": 0.0952
   },
   "paired": {
     "wins": 60,
-    "losses": 2,
-    "ties": 1
+    "losses": 3,
+    "ties": 0
   },
   "rag_rows": [
     {
@@ -263,7 +263,10 @@
     },
     {
       "id": "q19b",
-      "gold": "19",
+      "gold": [
+        "19",
+        "08"
+      ],
       "grounded_gold": 0.0213,
       "n_cites": 3,
       "cite_correct": true,
@@ -343,7 +346,10 @@
     },
     {
       "id": "q23a",
-      "gold": "23",
+      "gold": [
+        "23",
+        "24"
+      ],
       "grounded_gold": 0.5,
       "n_cites": 9,
       "cite_correct": true,
@@ -375,8 +381,11 @@
     },
     {
       "id": "q20a",
-      "gold": "19",
-      "grounded_gold": 0.1296,
+      "gold": [
+        "19",
+        "08"
+      ],
+      "grounded_gold": 0.2222,
       "n_cites": 5,
       "cite_correct": true,
       "answer_len": 854
@@ -455,8 +464,11 @@
     },
     {
       "id": "q23b",
-      "gold": "23",
-      "grounded_gold": 0.1636,
+      "gold": [
+        "23",
+        "24"
+      ],
+      "grounded_gold": 0.3636,
       "n_cites": 4,
       "cite_correct": true,
       "answer_len": 914
@@ -697,7 +709,10 @@
     },
     {
       "id": "q23a",
-      "gold": "23",
+      "gold": [
+        "23",
+        "24"
+      ],
       "grounded_gold": 0.0,
       "n_cites": 0,
       "cite_correct": null,
@@ -713,8 +728,11 @@
     },
     {
       "id": "q19b",
-      "gold": "19",
-      "grounded_gold": 0.0175,
+      "gold": [
+        "19",
+        "08"
+      ],
+      "grounded_gold": 0.0877,
       "n_cites": 0,
       "cite_correct": null,
       "answer_len": 877
@@ -825,7 +843,10 @@
     },
     {
       "id": "q23b",
-      "gold": "23",
+      "gold": [
+        "23",
+        "24"
+      ],
       "grounded_gold": 0.0,
       "n_cites": 0,
       "cite_correct": null,
@@ -833,7 +854,10 @@
     },
     {
       "id": "q20a",
-      "gold": "19",
+      "gold": [
+        "19",
+        "08"
+      ],
       "grounded_gold": 0.0,
       "n_cites": 0,
       "cite_correct": null,

@@ -11,16 +11,19 @@ experiments/
 ├── run_retrieval_eval.py     检索评测 + 消融 + 参数扫描
 ├── run_generation_eval.py    生成质量（有依据率 / 引用率 / 拒答率 / TTFT）
 ├── score_answers.py          离线复评：换成金标参照 + RAG vs 纯 LLM 对照
-├── judge_answers.py          LLM-as-judge 正确性评分（correctness/completeness/hallucination）
+├── judge_answers.py          LLM-as-judge 正确性评分（默认用整份课程材料作参照）
 ├── audit_labels.py           金标标注自检（找 gold_source 标错的题）
 ├── fix_labels.py             修正已确认标错的金标
+├── build_multi_gold.py       多章节金标的自动**建议**（仅供参考，不自动应用）
+├── apply_multi_gold.py       手工设定确实跨章节的金标（已核对过依据）
 ├── make_manual_sample.py     导出分层抽样，供人工独立评分
 └── data/
     ├── retrieval_eval.json          检索全部指标 + 逐题明细
     ├── generation_eval.json         生成结果 + 完整回答原文
     ├── generation_eval_before.json  提示词修复前的对照快照
     ├── answer_scoring.json          金标依据率 + 引用准确率 + 配对比较
-    ├── judge_scores.json            LLM 评委三维打分 + 配对比较
+    ├── judge_scores.json            LLM 评委三维打分（全量材料参照，现行口径）
+    ├── judge_scores_gold.json       同上，但用单章金标参照（对照用）
     ├── label_audit.json             标注自检结果
     ├── manual_sample.txt            人工评分抽样（10 条）
     └── *.log                        运行日志
@@ -40,12 +43,19 @@ experiments/
 # 3) 离线复评（不调 LLM，秒级）：金标依据率 + 引用准确率 + RAG vs 纯 LLM
 .\backend\.venv\Scripts\python.exe experiments\score_answers.py
 
-# 4) 正确性评分（LLM-as-judge，126 次请求，约 3 分钟）
+# 4) 正确性评分（LLM-as-judge，126 次请求，约 4 分钟）
+#    默认 --scope full，用整份课程材料（23 讲 / 5 万字）作参照；
+#    加 --scope gold 可复现旧的"单章参照"口径做对照。
 .\backend\.venv\Scripts\python.exe experiments\judge_answers.py
 
 # 5) 标注自检：先跑这个，再看其它结果
 .\backend\.venv\Scripts\python.exe experiments\audit_labels.py
 ```
+
+> **为什么幻觉指标要用全量材料参照**：单章参照会把"引用了别的讲里真实存在的
+> 正确内容"判成编造。同一批回答，单章口径下 RAG 严重幻觉 6.35%、纯 LLM 0%；
+> 换成全量材料后变成 **RAG 0%、纯 LLM 3.17%**——结论直接反转。
+> 详见 REPORT §12.4。
 
 首次运行会把 BGE 模型加载进内存（约 15 秒；已缓存则完全离线，不联网）。
 

@@ -54,19 +54,30 @@ from settings_app.models import AgentAPIConfig  # noqa: E402
 COLLECTION = "course_2"
 DATA = REPO / "experiments" / "data"
 CONCURRENCY = 4
-REF_CHARS = 2600
+REF_CHARS = 2600          # gold 模式：单章讲义截断长度
 MAX_ANSWER_CHARS = 2200
+SCOPE_GOLD = (
+    "只能依据下面给出的【参考资料】（该题对应的金标讲义）判断事实对错。"
+)
+
+SCOPE_FULL = (
+    "下面给出的是本课程**全部**讲义材料。判断某条陈述是否「有依据」时，"
+    "只要它在这些材料的**任意位置**出现过（可能在别的讲里），就算有依据；"
+    "只有整份材料里都找不到支持的陈述，才算编造。"
+    "判断「是否正确」时也以这些材料为准。"
+)
 
 JUDGE_PROMPT = """你是一位严格、公正的课程助教评分员。请评估学生对一个问题的回答质量。
 
 【评分依据】
-只能依据下面给出的【参考资料】判断事实对错。不要用你自己的知识去补充或纠正参考资料。
-如果参考资料不足以判断某条陈述，不要因此扣分，但要在说明里指出。
+{scope_note}
+不要用你自己的知识去补充或纠正参考资料。如果参考资料不足以判断某条陈述，
+不要因此扣分，但要在说明里指出。
 
 【问题】
 {question}
 
-【参考资料（金标讲义原文节选）】
+【参考资料】
 {reference}
 
 【待评回答】
@@ -133,8 +144,9 @@ def valid(d: dict | None) -> bool:
     return isinstance(d.get("abstained"), bool)
 
 
-async def judge_one(sem, client, model, item, reference, retries=2):
+async def judge_one(sem, client, model, item, reference, scope_note, retries=2):
     prompt = JUDGE_PROMPT.format(
+        scope_note=scope_note,
         question=item["question"],
         reference=reference,
         answer=(item["answer"] or "")[:MAX_ANSWER_CHARS],
@@ -160,10 +172,10 @@ async def judge_one(sem, client, model, item, reference, retries=2):
     return {"id": item["id"], "ok": False, "raw": "unreachable"}
 
 
-async def run_group(items, ref_of, client, model, tag):
+async def run_group(items, ref_of, client, model, tag, scope_note):
     sem = asyncio.Semaphore(CONCURRENCY)
     tasks = [
-        judge_one(sem, client, model, it, ref_of.get(it["id"], ""))
+        judge_one(sem, client, model, it, ref_of.get(it["id"], ""), scope_note)
         for it in items if it["id"] in ref_of
     ]
     out = []
@@ -203,11 +215,17 @@ def summarize(rows, tag):
     return s
 
 
-def load_sync_context():
+def load_sync_context(scope: str = "full"):
     """同步阶段把 DB / Chroma / 基准全部取好。
 
     Django 的同步 ORM 在 async 上下文里会抛 SynchronousOnlyOperation，
     所以绝不能在 `async def` 里查 AgentAPIConfig —— 必须在这里先取完。
+
+    ``scope``：
+      - ``full`` 给评委**整份课程材料**（全部 23 讲，约 5 万字）。这样"某条陈述
+        在别的讲里有依据"不会被误判成编造 —— 这正是之前 hallucination 只能当
+        上界读的原因。
+      - ``gold`` 只给该题对应的金标讲义（旧口径，用于对照）。
     """
     cfg = (AgentAPIConfig.objects.filter(is_active=True, is_default=True).first()
            or AgentAPIConfig.objects.filter(is_active=True).first())
@@ -223,24 +241,37 @@ def load_sync_context():
     gold_of = {it["id"]: it["gold_source"] for it in bench["in_kb"]}
 
     blobs = load_gold_blobs()
-    ref_of = {qid: gold_text(blobs, g) for qid, g in gold_of.items()}
-    return cfg, model, base_url, api_key, gen, ref_of
+    if scope == "full":
+        parts = []
+        for src in sorted(blobs):
+            ch = src.split(".")[0]
+            parts.append(f"## 第 {ch} 讲（{src}）\n{blobs[src]}")
+        corpus = "\n\n".join(parts)
+        print(f"参照口径：整份课程材料，{len(corpus)} 字（{len(blobs)} 讲）")
+        ref_of = {qid: corpus for qid in gold_of}
+        scope_note = SCOPE_FULL
+    else:
+        ref_of = {qid: gold_text(blobs, g) for qid, g in gold_of.items()}
+        scope_note = SCOPE_GOLD
+        print("参照口径：单章金标讲义（旧口径）")
+
+    return cfg, model, base_url, api_key, gen, ref_of, scope_note, scope
 
 
 async def main(ctx, limit: int = 0):
     from openai import AsyncOpenAI
 
-    _cfg, model, base_url, api_key, gen, ref_of = ctx
-    client = AsyncOpenAI(base_url=base_url, api_key=api_key, timeout=90)
+    _cfg, model, base_url, api_key, gen, ref_of, scope_note, scope = ctx
+    client = AsyncOpenAI(base_url=base_url, api_key=api_key, timeout=120)
     print(f"评委模型: {model}   endpoint={base_url}")
 
     rag = gen["rag"][: limit or None]
     pure = gen["pure_llm"][: limit or None]
 
     print(f"\n=== 评 RAG 回答（{len(rag)} 条）===")
-    rag_scores = await run_group(rag, ref_of, client, model, "RAG")
+    rag_scores = await run_group(rag, ref_of, client, model, "RAG", scope_note)
     print(f"\n=== 评纯 LLM 回答（{len(pure)} 条）===")
-    pure_scores = await run_group(pure, ref_of, client, model, "pure")
+    pure_scores = await run_group(pure, ref_of, client, model, "pure", scope_note)
 
     rag_sum = summarize(rag_scores, "RAG")
     pure_sum = summarize(pure_scores, "纯 LLM")
@@ -262,11 +293,13 @@ async def main(ctx, limit: int = 0):
 
     payload = {
         "judge_model": model,
+        "scope": scope,
         "rubric": {
             "correctness": "1-5 事实正确性",
             "completeness": "1-5 关键点覆盖",
             "hallucination": "0/1/2 编造程度",
-            "reference": "金标讲义原文节选（前 2600 字）",
+            "reference": ("整份课程材料（全部 23 讲）" if scope == "full"
+                          else "金标讲义原文节选（前 2600 字）"),
         },
         "rag": rag_sum,
         "pure_llm": pure_sum,
@@ -275,7 +308,7 @@ async def main(ctx, limit: int = 0):
         "rag_scores": rag_scores,
         "pure_scores": pure_scores,
     }
-    out = DATA / "judge_scores.json"
+    out = DATA / (f"judge_scores_{scope}.json" if scope != "full" else "judge_scores.json")
     out.write_text(json.dumps(payload, ensure_ascii=False, indent=2), encoding="utf-8")
     print(f"\n结果已写入 {out}")
 
@@ -283,7 +316,9 @@ async def main(ctx, limit: int = 0):
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
     ap.add_argument("--limit", type=int, default=0, help="只评前 N 道（调试用）")
+    ap.add_argument("--scope", choices=["full", "gold"], default="full",
+                    help="full=整份课程材料作参照（默认，修复跨章节误判）；gold=单章旧口径")
     _args = ap.parse_args()
     # 必须在 asyncio.run 之前完成同步 IO（Django ORM / Chroma）
-    _ctx = load_sync_context()
+    _ctx = load_sync_context(_args.scope)
     asyncio.run(main(_ctx, _args.limit))
