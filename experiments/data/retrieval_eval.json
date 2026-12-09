@@ -2,18 +2,18 @@
   "collection": "course_2",
   "kb_sources": 23,
   "benchmark": {
-    "in_kb": 64,
-    "out_of_kb": 8
+    "in_kb": 63,
+    "out_of_kb": 9
   },
   "baseline": {
     "config": "k5+instr",
-    "n": 64,
-    "recall_at_k": 0.9375,
-    "mrr": 0.8688,
-    "precision_at_k": 0.4813,
+    "n": 63,
+    "recall_at_k": 0.9683,
+    "mrr": 0.9103,
+    "precision_at_k": 0.4921,
     "avg_returned": 5,
-    "avg_top1_sim": 0.539,
-    "avg_latency_ms": 333.6,
+    "avg_top1_sim": 0.5405,
+    "avg_latency_ms": 355.16,
     "per_question": [
       {
         "id": "q01a",
@@ -593,13 +593,13 @@
       },
       {
         "id": "q10b",
-        "gold_source": "10",
+        "gold_source": "14",
         "question": "什么是符号式和命令式编程？不同深度学习框架是怎么选择的？",
         "returned": 5,
-        "hit": false,
-        "first_rank": null,
-        "hit_count": 0,
-        "precision": 0.0,
+        "hit": true,
+        "first_rank": 1,
+        "hit_count": 1,
+        "precision": 0.2,
         "top1_sim": 0.5821,
         "sources": [
           "14.混合编程, 异步计算, 多GPU训练 - hf.pptx",
@@ -989,13 +989,13 @@
       },
       {
         "id": "q20a",
-        "gold_source": "20",
+        "gold_source": "19",
         "question": "LSTM 和 GRU 是怎么缓解梯度消失问题的？",
         "returned": 5,
-        "hit": false,
-        "first_rank": null,
-        "hit_count": 0,
-        "precision": 0.0,
+        "hit": true,
+        "first_rank": 1,
+        "hit_count": 2,
+        "precision": 0.4,
         "top1_sim": 0.4279,
         "sources": [
           "19.循环神经网络.pptx",
@@ -1039,24 +1039,6 @@
           "24.注意力机制.pptx",
           "18.序列模型.pptx",
           "24.注意力机制.pptx"
-        ]
-      },
-      {
-        "id": "q22b",
-        "gold_source": "22",
-        "question": "词向量的类比关系（比如国王 - 男人 + 女人 = 女王）是怎么产生的？",
-        "returned": 5,
-        "hit": true,
-        "first_rank": 1,
-        "hit_count": 2,
-        "precision": 0.4,
-        "top1_sim": 0.4432,
-        "sources": [
-          "22.嵌入向量, 词嵌入, 子词嵌入, 全局向量的词嵌入.pptx",
-          "22.嵌入向量, 词嵌入, 子词嵌入, 全局向量的词嵌入.pptx",
-          "01.概述、线性代数和NDArray.pptx",
-          "02.概率与统计.pptx",
-          "09.泛化表现，协变量偏移 和 对抗性数据.pptx"
         ]
       },
       {
@@ -1133,7 +1115,7 @@
       },
       {
         "id": "q25a",
-        "gold_source": "25",
+        "gold_source": "10",
         "question": "Adam 优化算法结合了哪些思想？",
         "returned": 5,
         "hit": false,
@@ -1151,11 +1133,11 @@
       },
       {
         "id": "q25b",
-        "gold_source": "25",
+        "gold_source": "16",
         "question": "学习率调度有哪些常见做法？",
         "returned": 5,
         "hit": true,
-        "first_rank": 4,
+        "first_rank": 1,
         "hit_count": 1,
         "precision": 0.2,
         "top1_sim": 0.4197,
@@ -1171,9 +1153,9 @@
   },
   "abstention": {
     "config": "k5+instr",
-    "n": 8,
+    "n": 9,
     "avg_returned": 5,
-    "avg_top1_sim": 0.3593,
+    "avg_top1_sim": 0.3686,
     "max_top1_sim": 0.5456,
     "rows": [
       {
@@ -1223,19 +1205,25 @@
         "question": "帮我把这段话翻译成法语。",
         "returned": 5,
         "top1_sim": 0.3054
+      },
+      {
+        "id": "q22b",
+        "question": "词向量的类比关系（比如国王 - 男人 + 女人 = 女王）是怎么产生的？",
+        "returned": 5,
+        "top1_sim": 0.4432
       }
     ]
   },
   "ablations": [
     {
       "config": "k5+instr",
-      "n": 64,
-      "recall_at_k": 0.9375,
-      "mrr": 0.8688,
-      "precision_at_k": 0.4813,
+      "n": 63,
+      "recall_at_k": 0.9683,
+      "mrr": 0.9103,
+      "precision_at_k": 0.4921,
       "avg_returned": 5,
-      "avg_top1_sim": 0.539,
-      "avg_latency_ms": 111.15,
+      "avg_top1_sim": 0.5405,
+      "avg_latency_ms": 115.59,
       "per_question": [
         {
           "id": "q01a",
@@ -1815,13 +1803,13 @@
         },
         {
           "id": "q10b",
-          "gold_source": "10",
+          "gold_source": "14",
           "question": "什么是符号式和命令式编程？不同深度学习框架是怎么选择的？",
           "returned": 5,
-          "hit": false,
-          "first_rank": null,
-          "hit_count": 0,
-          "precision": 0.0,
+          "hit": true,
+          "first_rank": 1,
+          "hit_count": 1,
+          "precision": 0.2,
           "top1_sim": 0.5821,
           "sources": [
             "14.混合编程, 异步计算, 多GPU训练 - hf.pptx",
@@ -2211,13 +2199,13 @@
         },
         {
           "id": "q20a",
-          "gold_source": "20",
+          "gold_source": "19",
           "question": "LSTM 和 GRU 是怎么缓解梯度消失问题的？",
           "returned": 5,
-          "hit": false,
-          "first_rank": null,
-          "hit_count": 0,
-          "precision": 0.0,
+          "hit": true,
+          "first_rank": 1,
+          "hit_count": 2,
+          "precision": 0.4,
           "top1_sim": 0.4279,
           "sources": [
             "19.循环神经网络.pptx",
@@ -2261,24 +2249,6 @@
             "24.注意力机制.pptx",
             "18.序列模型.pptx",
             "24.注意力机制.pptx"
-          ]
-        },
-        {
-          "id": "q22b",
-          "gold_source": "22",
-          "question": "词向量的类比关系（比如国王 - 男人 + 女人 = 女王）是怎么产生的？",
-          "returned": 5,
-          "hit": true,
-          "first_rank": 1,
-          "hit_count": 2,
-          "precision": 0.4,
-          "top1_sim": 0.4432,
-          "sources": [
-            "22.嵌入向量, 词嵌入, 子词嵌入, 全局向量的词嵌入.pptx",
-            "22.嵌入向量, 词嵌入, 子词嵌入, 全局向量的词嵌入.pptx",
-            "01.概述、线性代数和NDArray.pptx",
-            "02.概率与统计.pptx",
-            "09.泛化表现，协变量偏移 和 对抗性数据.pptx"
           ]
         },
         {
@@ -2355,7 +2325,7 @@
         },
         {
           "id": "q25a",
-          "gold_source": "25",
+          "gold_source": "10",
           "question": "Adam 优化算法结合了哪些思想？",
           "returned": 5,
           "hit": false,
@@ -2373,11 +2343,11 @@
         },
         {
           "id": "q25b",
-          "gold_source": "25",
+          "gold_source": "16",
           "question": "学习率调度有哪些常见做法？",
           "returned": 5,
           "hit": true,
-          "first_rank": 4,
+          "first_rank": 1,
           "hit_count": 1,
           "precision": 0.2,
           "top1_sim": 0.4197,
@@ -2393,13 +2363,13 @@
     },
     {
       "config": "k5+noinstr",
-      "n": 64,
-      "recall_at_k": 0.9219,
-      "mrr": 0.8508,
-      "precision_at_k": 0.475,
+      "n": 63,
+      "recall_at_k": 0.9524,
+      "mrr": 0.881,
+      "precision_at_k": 0.4889,
       "avg_returned": 5,
-      "avg_top1_sim": 0.5815,
-      "avg_latency_ms": 100.73,
+      "avg_top1_sim": 0.5828,
+      "avg_latency_ms": 105.59,
       "per_question": [
         {
           "id": "q01a",
@@ -2979,11 +2949,11 @@
         },
         {
           "id": "q10b",
-          "gold_source": "10",
+          "gold_source": "14",
           "question": "什么是符号式和命令式编程？不同深度学习框架是怎么选择的？",
           "returned": 5,
           "hit": true,
-          "first_rank": 5,
+          "first_rank": 1,
           "hit_count": 1,
           "precision": 0.2,
           "top1_sim": 0.6358,
@@ -3375,13 +3345,13 @@
         },
         {
           "id": "q20a",
-          "gold_source": "20",
+          "gold_source": "19",
           "question": "LSTM 和 GRU 是怎么缓解梯度消失问题的？",
           "returned": 5,
-          "hit": false,
-          "first_rank": null,
-          "hit_count": 0,
-          "precision": 0.0,
+          "hit": true,
+          "first_rank": 1,
+          "hit_count": 3,
+          "precision": 0.6,
           "top1_sim": 0.4909,
           "sources": [
             "19.循环神经网络.pptx",
@@ -3425,24 +3395,6 @@
             "18.序列模型.pptx",
             "24.注意力机制.pptx",
             "01.概述、线性代数和NDArray.pptx"
-          ]
-        },
-        {
-          "id": "q22b",
-          "gold_source": "22",
-          "question": "词向量的类比关系（比如国王 - 男人 + 女人 = 女王）是怎么产生的？",
-          "returned": 5,
-          "hit": true,
-          "first_rank": 1,
-          "hit_count": 2,
-          "precision": 0.4,
-          "top1_sim": 0.4996,
-          "sources": [
-            "22.嵌入向量, 词嵌入, 子词嵌入, 全局向量的词嵌入.pptx",
-            "22.嵌入向量, 词嵌入, 子词嵌入, 全局向量的词嵌入.pptx",
-            "01.概述、线性代数和NDArray.pptx",
-            "01.概述、线性代数和NDArray.pptx",
-            "03.导数、逆向传播和复杂度.pptx"
           ]
         },
         {
@@ -3519,7 +3471,7 @@
         },
         {
           "id": "q25a",
-          "gold_source": "25",
+          "gold_source": "10",
           "question": "Adam 优化算法结合了哪些思想？",
           "returned": 5,
           "hit": false,
@@ -3537,13 +3489,13 @@
         },
         {
           "id": "q25b",
-          "gold_source": "25",
+          "gold_source": "16",
           "question": "学习率调度有哪些常见做法？",
           "returned": 5,
-          "hit": false,
-          "first_rank": null,
-          "hit_count": 0,
-          "precision": 0.0,
+          "hit": true,
+          "first_rank": 4,
+          "hit_count": 1,
+          "precision": 0.2,
           "top1_sim": 0.4934,
           "sources": [
             "09.泛化表现，协变量偏移 和 对抗性数据.pptx",
@@ -3557,13 +3509,13 @@
     },
     {
       "config": "k5+instr+expand",
-      "n": 64,
-      "recall_at_k": 0.9219,
-      "mrr": 0.8586,
-      "precision_at_k": 0.4813,
+      "n": 63,
+      "recall_at_k": 0.9365,
+      "mrr": 0.896,
+      "precision_at_k": 0.4889,
       "avg_returned": 5,
-      "avg_top1_sim": 0.5499,
-      "avg_latency_ms": 260.2,
+      "avg_top1_sim": 0.5516,
+      "avg_latency_ms": 264.48,
       "per_question": [
         {
           "id": "q01a",
@@ -4143,11 +4095,11 @@
         },
         {
           "id": "q10b",
-          "gold_source": "10",
+          "gold_source": "14",
           "question": "什么是符号式和命令式编程？不同深度学习框架是怎么选择的？",
           "returned": 5,
           "hit": true,
-          "first_rank": 4,
+          "first_rank": 1,
           "hit_count": 1,
           "precision": 0.2,
           "top1_sim": 0.5821,
@@ -4539,13 +4491,13 @@
         },
         {
           "id": "q20a",
-          "gold_source": "20",
+          "gold_source": "19",
           "question": "LSTM 和 GRU 是怎么缓解梯度消失问题的？",
           "returned": 5,
-          "hit": false,
-          "first_rank": null,
-          "hit_count": 0,
-          "precision": 0.0,
+          "hit": true,
+          "first_rank": 1,
+          "hit_count": 2,
+          "precision": 0.4,
           "top1_sim": 0.438,
           "sources": [
             "19.循环神经网络.pptx",
@@ -4589,24 +4541,6 @@
             "24.注意力机制.pptx",
             "18.序列模型.pptx",
             "01.概述、线性代数和NDArray.pptx"
-          ]
-        },
-        {
-          "id": "q22b",
-          "gold_source": "22",
-          "question": "词向量的类比关系（比如国王 - 男人 + 女人 = 女王）是怎么产生的？",
-          "returned": 5,
-          "hit": true,
-          "first_rank": 1,
-          "hit_count": 2,
-          "precision": 0.4,
-          "top1_sim": 0.4432,
-          "sources": [
-            "22.嵌入向量, 词嵌入, 子词嵌入, 全局向量的词嵌入.pptx",
-            "22.嵌入向量, 词嵌入, 子词嵌入, 全局向量的词嵌入.pptx",
-            "01.概述、线性代数和NDArray.pptx",
-            "02.概率与统计.pptx",
-            "09.泛化表现，协变量偏移 和 对抗性数据.pptx"
           ]
         },
         {
@@ -4683,7 +4617,7 @@
         },
         {
           "id": "q25a",
-          "gold_source": "25",
+          "gold_source": "10",
           "question": "Adam 优化算法结合了哪些思想？",
           "returned": 5,
           "hit": false,
@@ -4701,11 +4635,11 @@
         },
         {
           "id": "q25b",
-          "gold_source": "25",
+          "gold_source": "16",
           "question": "学习率调度有哪些常见做法？",
           "returned": 5,
           "hit": true,
-          "first_rank": 4,
+          "first_rank": 1,
           "hit_count": 1,
           "precision": 0.2,
           "top1_sim": 0.4293,
@@ -4721,13 +4655,13 @@
     },
     {
       "config": "k5+instr+rerank",
-      "n": 64,
-      "recall_at_k": 0.9375,
-      "mrr": 0.8794,
-      "precision_at_k": 0.4813,
+      "n": 63,
+      "recall_at_k": 0.9683,
+      "mrr": 0.9119,
+      "precision_at_k": 0.4921,
       "avg_returned": 5,
-      "avg_top1_sim": 0.5311,
-      "avg_latency_ms": 115.26,
+      "avg_top1_sim": 0.5325,
+      "avg_latency_ms": 118.03,
       "per_question": [
         {
           "id": "q01a",
@@ -5307,13 +5241,13 @@
         },
         {
           "id": "q10b",
-          "gold_source": "10",
+          "gold_source": "14",
           "question": "什么是符号式和命令式编程？不同深度学习框架是怎么选择的？",
           "returned": 5,
-          "hit": false,
-          "first_rank": null,
-          "hit_count": 0,
-          "precision": 0.0,
+          "hit": true,
+          "first_rank": 1,
+          "hit_count": 1,
+          "precision": 0.2,
           "top1_sim": 0.5821,
           "sources": [
             "14.混合编程, 异步计算, 多GPU训练 - hf.pptx",
@@ -5703,13 +5637,13 @@
         },
         {
           "id": "q20a",
-          "gold_source": "20",
+          "gold_source": "19",
           "question": "LSTM 和 GRU 是怎么缓解梯度消失问题的？",
           "returned": 5,
-          "hit": false,
-          "first_rank": null,
-          "hit_count": 0,
-          "precision": 0.0,
+          "hit": true,
+          "first_rank": 2,
+          "hit_count": 2,
+          "precision": 0.4,
           "top1_sim": 0.4127,
           "sources": [
             "08.数值稳定性，激活函数 和 硬件.pptx",
@@ -5756,24 +5690,6 @@
           ]
         },
         {
-          "id": "q22b",
-          "gold_source": "22",
-          "question": "词向量的类比关系（比如国王 - 男人 + 女人 = 女王）是怎么产生的？",
-          "returned": 5,
-          "hit": true,
-          "first_rank": 1,
-          "hit_count": 2,
-          "precision": 0.4,
-          "top1_sim": 0.4432,
-          "sources": [
-            "22.嵌入向量, 词嵌入, 子词嵌入, 全局向量的词嵌入.pptx",
-            "22.嵌入向量, 词嵌入, 子词嵌入, 全局向量的词嵌入.pptx",
-            "01.概述、线性代数和NDArray.pptx",
-            "09.泛化表现，协变量偏移 和 对抗性数据.pptx",
-            "02.概率与统计.pptx"
-          ]
-        },
-        {
           "id": "q23a",
           "gold_source": "23",
           "question": "Seq2seq 模型的编码器和解码器分别做什么？",
@@ -5847,7 +5763,7 @@
         },
         {
           "id": "q25a",
-          "gold_source": "25",
+          "gold_source": "10",
           "question": "Adam 优化算法结合了哪些思想？",
           "returned": 5,
           "hit": false,
@@ -5865,11 +5781,11 @@
         },
         {
           "id": "q25b",
-          "gold_source": "25",
+          "gold_source": "16",
           "question": "学习率调度有哪些常见做法？",
           "returned": 5,
           "hit": true,
-          "first_rank": 3,
+          "first_rank": 1,
           "hit_count": 1,
           "precision": 0.2,
           "top1_sim": 0.4197,
@@ -5885,13 +5801,13 @@
     },
     {
       "config": "k5+instr+nopenalty",
-      "n": 64,
-      "recall_at_k": 0.9375,
-      "mrr": 0.8688,
-      "precision_at_k": 0.4813,
+      "n": 63,
+      "recall_at_k": 0.9683,
+      "mrr": 0.9103,
+      "precision_at_k": 0.4921,
       "avg_returned": 5,
-      "avg_top1_sim": 0.539,
-      "avg_latency_ms": 115.67,
+      "avg_top1_sim": 0.5405,
+      "avg_latency_ms": 118.56,
       "per_question": [
         {
           "id": "q01a",
@@ -6471,13 +6387,13 @@
         },
         {
           "id": "q10b",
-          "gold_source": "10",
+          "gold_source": "14",
           "question": "什么是符号式和命令式编程？不同深度学习框架是怎么选择的？",
           "returned": 5,
-          "hit": false,
-          "first_rank": null,
-          "hit_count": 0,
-          "precision": 0.0,
+          "hit": true,
+          "first_rank": 1,
+          "hit_count": 1,
+          "precision": 0.2,
           "top1_sim": 0.5821,
           "sources": [
             "14.混合编程, 异步计算, 多GPU训练 - hf.pptx",
@@ -6867,13 +6783,13 @@
         },
         {
           "id": "q20a",
-          "gold_source": "20",
+          "gold_source": "19",
           "question": "LSTM 和 GRU 是怎么缓解梯度消失问题的？",
           "returned": 5,
-          "hit": false,
-          "first_rank": null,
-          "hit_count": 0,
-          "precision": 0.0,
+          "hit": true,
+          "first_rank": 1,
+          "hit_count": 2,
+          "precision": 0.4,
           "top1_sim": 0.4279,
           "sources": [
             "19.循环神经网络.pptx",
@@ -6917,24 +6833,6 @@
             "24.注意力机制.pptx",
             "18.序列模型.pptx",
             "24.注意力机制.pptx"
-          ]
-        },
-        {
-          "id": "q22b",
-          "gold_source": "22",
-          "question": "词向量的类比关系（比如国王 - 男人 + 女人 = 女王）是怎么产生的？",
-          "returned": 5,
-          "hit": true,
-          "first_rank": 1,
-          "hit_count": 2,
-          "precision": 0.4,
-          "top1_sim": 0.4432,
-          "sources": [
-            "22.嵌入向量, 词嵌入, 子词嵌入, 全局向量的词嵌入.pptx",
-            "22.嵌入向量, 词嵌入, 子词嵌入, 全局向量的词嵌入.pptx",
-            "01.概述、线性代数和NDArray.pptx",
-            "02.概率与统计.pptx",
-            "09.泛化表现，协变量偏移 和 对抗性数据.pptx"
           ]
         },
         {
@@ -7011,7 +6909,7 @@
         },
         {
           "id": "q25a",
-          "gold_source": "25",
+          "gold_source": "10",
           "question": "Adam 优化算法结合了哪些思想？",
           "returned": 5,
           "hit": false,
@@ -7029,11 +6927,11 @@
         },
         {
           "id": "q25b",
-          "gold_source": "25",
+          "gold_source": "16",
           "question": "学习率调度有哪些常见做法？",
           "returned": 5,
           "hit": true,
-          "first_rank": 4,
+          "first_rank": 1,
           "hit_count": 1,
           "precision": 0.2,
           "top1_sim": 0.4197,
@@ -7051,13 +6949,13 @@
   "top_k_sweep": [
     {
       "config": "k1+instr",
-      "n": 64,
-      "recall_at_k": 0.8438,
-      "mrr": 0.8438,
-      "precision_at_k": 0.8438,
+      "n": 63,
+      "recall_at_k": 0.8889,
+      "mrr": 0.8889,
+      "precision_at_k": 0.8889,
       "avg_returned": 1,
-      "avg_top1_sim": 0.539,
-      "avg_latency_ms": 116.25,
+      "avg_top1_sim": 0.5405,
+      "avg_latency_ms": 118.86,
       "per_question": [
         {
           "id": "q01a",
@@ -7509,13 +7407,13 @@
         },
         {
           "id": "q10b",
-          "gold_source": "10",
+          "gold_source": "14",
           "question": "什么是符号式和命令式编程？不同深度学习框架是怎么选择的？",
           "returned": 1,
-          "hit": false,
-          "first_rank": null,
-          "hit_count": 0,
-          "precision": 0.0,
+          "hit": true,
+          "first_rank": 1,
+          "hit_count": 1,
+          "precision": 1.0,
           "top1_sim": 0.5821,
           "sources": [
             "14.混合编程, 异步计算, 多GPU训练 - hf.pptx"
@@ -7817,13 +7715,13 @@
         },
         {
           "id": "q20a",
-          "gold_source": "20",
+          "gold_source": "19",
           "question": "LSTM 和 GRU 是怎么缓解梯度消失问题的？",
           "returned": 1,
-          "hit": false,
-          "first_rank": null,
-          "hit_count": 0,
-          "precision": 0.0,
+          "hit": true,
+          "first_rank": 1,
+          "hit_count": 1,
+          "precision": 1.0,
           "top1_sim": 0.4279,
           "sources": [
             "19.循环神经网络.pptx"
@@ -7853,20 +7751,6 @@
           "hit_count": 1,
           "precision": 1.0,
           "top1_sim": 0.535,
-          "sources": [
-            "22.嵌入向量, 词嵌入, 子词嵌入, 全局向量的词嵌入.pptx"
-          ]
-        },
-        {
-          "id": "q22b",
-          "gold_source": "22",
-          "question": "词向量的类比关系（比如国王 - 男人 + 女人 = 女王）是怎么产生的？",
-          "returned": 1,
-          "hit": true,
-          "first_rank": 1,
-          "hit_count": 1,
-          "precision": 1.0,
-          "top1_sim": 0.4432,
           "sources": [
             "22.嵌入向量, 词嵌入, 子词嵌入, 全局向量的词嵌入.pptx"
           ]
@@ -7929,7 +7813,7 @@
         },
         {
           "id": "q25a",
-          "gold_source": "25",
+          "gold_source": "10",
           "question": "Adam 优化算法结合了哪些思想？",
           "returned": 1,
           "hit": false,
@@ -7943,13 +7827,13 @@
         },
         {
           "id": "q25b",
-          "gold_source": "25",
+          "gold_source": "16",
           "question": "学习率调度有哪些常见做法？",
           "returned": 1,
-          "hit": false,
-          "first_rank": null,
-          "hit_count": 0,
-          "precision": 0.0,
+          "hit": true,
+          "first_rank": 1,
+          "hit_count": 1,
+          "precision": 1.0,
           "top1_sim": 0.4197,
           "sources": [
             "16.目标检测，计算机视觉训练技巧.pptx"
@@ -7959,13 +7843,13 @@
     },
     {
       "config": "k3+instr",
-      "n": 64,
-      "recall_at_k": 0.8594,
-      "mrr": 0.8516,
-      "precision_at_k": 0.5781,
+      "n": 63,
+      "recall_at_k": 0.9048,
+      "mrr": 0.8968,
+      "precision_at_k": 0.5979,
       "avg_returned": 3,
-      "avg_top1_sim": 0.539,
-      "avg_latency_ms": 116.43,
+      "avg_top1_sim": 0.5405,
+      "avg_latency_ms": 119.51,
       "per_question": [
         {
           "id": "q01a",
@@ -8481,13 +8365,13 @@
         },
         {
           "id": "q10b",
-          "gold_source": "10",
+          "gold_source": "14",
           "question": "什么是符号式和命令式编程？不同深度学习框架是怎么选择的？",
           "returned": 3,
-          "hit": false,
-          "first_rank": null,
-          "hit_count": 0,
-          "precision": 0.0,
+          "hit": true,
+          "first_rank": 1,
+          "hit_count": 1,
+          "precision": 0.3333,
           "top1_sim": 0.5821,
           "sources": [
             "14.混合编程, 异步计算, 多GPU训练 - hf.pptx",
@@ -8833,13 +8717,13 @@
         },
         {
           "id": "q20a",
-          "gold_source": "20",
+          "gold_source": "19",
           "question": "LSTM 和 GRU 是怎么缓解梯度消失问题的？",
           "returned": 3,
-          "hit": false,
-          "first_rank": null,
-          "hit_count": 0,
-          "precision": 0.0,
+          "hit": true,
+          "first_rank": 1,
+          "hit_count": 2,
+          "precision": 0.6667,
           "top1_sim": 0.4279,
           "sources": [
             "19.循环神经网络.pptx",
@@ -8877,22 +8761,6 @@
             "22.嵌入向量, 词嵌入, 子词嵌入, 全局向量的词嵌入.pptx",
             "22.嵌入向量, 词嵌入, 子词嵌入, 全局向量的词嵌入.pptx",
             "24.注意力机制.pptx"
-          ]
-        },
-        {
-          "id": "q22b",
-          "gold_source": "22",
-          "question": "词向量的类比关系（比如国王 - 男人 + 女人 = 女王）是怎么产生的？",
-          "returned": 3,
-          "hit": true,
-          "first_rank": 1,
-          "hit_count": 2,
-          "precision": 0.6667,
-          "top1_sim": 0.4432,
-          "sources": [
-            "22.嵌入向量, 词嵌入, 子词嵌入, 全局向量的词嵌入.pptx",
-            "22.嵌入向量, 词嵌入, 子词嵌入, 全局向量的词嵌入.pptx",
-            "01.概述、线性代数和NDArray.pptx"
           ]
         },
         {
@@ -8961,7 +8829,7 @@
         },
         {
           "id": "q25a",
-          "gold_source": "25",
+          "gold_source": "10",
           "question": "Adam 优化算法结合了哪些思想？",
           "returned": 3,
           "hit": false,
@@ -8977,13 +8845,13 @@
         },
         {
           "id": "q25b",
-          "gold_source": "25",
+          "gold_source": "16",
           "question": "学习率调度有哪些常见做法？",
           "returned": 3,
-          "hit": false,
-          "first_rank": null,
-          "hit_count": 0,
-          "precision": 0.0,
+          "hit": true,
+          "first_rank": 1,
+          "hit_count": 1,
+          "precision": 0.3333,
           "top1_sim": 0.4197,
           "sources": [
             "16.目标检测，计算机视觉训练技巧.pptx",
@@ -8995,13 +8863,13 @@
     },
     {
       "config": "k5+instr",
-      "n": 64,
-      "recall_at_k": 0.9375,
-      "mrr": 0.8688,
-      "precision_at_k": 0.4813,
+      "n": 63,
+      "recall_at_k": 0.9683,
+      "mrr": 0.9103,
+      "precision_at_k": 0.4921,
       "avg_returned": 5,
-      "avg_top1_sim": 0.539,
-      "avg_latency_ms": 115.65,
+      "avg_top1_sim": 0.5405,
+      "avg_latency_ms": 119.65,
       "per_question": [
         {
           "id": "q01a",
@@ -9581,13 +9449,13 @@
         },
         {
           "id": "q10b",
-          "gold_source": "10",
+          "gold_source": "14",
           "question": "什么是符号式和命令式编程？不同深度学习框架是怎么选择的？",
           "returned": 5,
-          "hit": false,
-          "first_rank": null,
-          "hit_count": 0,
-          "precision": 0.0,
+          "hit": true,
+          "first_rank": 1,
+          "hit_count": 1,
+          "precision": 0.2,
           "top1_sim": 0.5821,
           "sources": [
             "14.混合编程, 异步计算, 多GPU训练 - hf.pptx",
@@ -9977,13 +9845,13 @@
         },
         {
           "id": "q20a",
-          "gold_source": "20",
+          "gold_source": "19",
           "question": "LSTM 和 GRU 是怎么缓解梯度消失问题的？",
           "returned": 5,
-          "hit": false,
-          "first_rank": null,
-          "hit_count": 0,
-          "precision": 0.0,
+          "hit": true,
+          "first_rank": 1,
+          "hit_count": 2,
+          "precision": 0.4,
           "top1_sim": 0.4279,
           "sources": [
             "19.循环神经网络.pptx",
@@ -10027,24 +9895,6 @@
             "24.注意力机制.pptx",
             "18.序列模型.pptx",
             "24.注意力机制.pptx"
-          ]
-        },
-        {
-          "id": "q22b",
-          "gold_source": "22",
-          "question": "词向量的类比关系（比如国王 - 男人 + 女人 = 女王）是怎么产生的？",
-          "returned": 5,
-          "hit": true,
-          "first_rank": 1,
-          "hit_count": 2,
-          "precision": 0.4,
-          "top1_sim": 0.4432,
-          "sources": [
-            "22.嵌入向量, 词嵌入, 子词嵌入, 全局向量的词嵌入.pptx",
-            "22.嵌入向量, 词嵌入, 子词嵌入, 全局向量的词嵌入.pptx",
-            "01.概述、线性代数和NDArray.pptx",
-            "02.概率与统计.pptx",
-            "09.泛化表现，协变量偏移 和 对抗性数据.pptx"
           ]
         },
         {
@@ -10121,7 +9971,7 @@
         },
         {
           "id": "q25a",
-          "gold_source": "25",
+          "gold_source": "10",
           "question": "Adam 优化算法结合了哪些思想？",
           "returned": 5,
           "hit": false,
@@ -10139,11 +9989,11 @@
         },
         {
           "id": "q25b",
-          "gold_source": "25",
+          "gold_source": "16",
           "question": "学习率调度有哪些常见做法？",
           "returned": 5,
           "hit": true,
-          "first_rank": 4,
+          "first_rank": 1,
           "hit_count": 1,
           "precision": 0.2,
           "top1_sim": 0.4197,
@@ -10159,13 +10009,13 @@
     },
     {
       "config": "k8+instr",
-      "n": 64,
-      "recall_at_k": 0.9844,
-      "mrr": 0.8759,
-      "precision_at_k": 0.3516,
+      "n": 63,
+      "recall_at_k": 0.9841,
+      "mrr": 0.913,
+      "precision_at_k": 0.3571,
       "avg_returned": 8,
-      "avg_top1_sim": 0.539,
-      "avg_latency_ms": 116.64,
+      "avg_top1_sim": 0.5405,
+      "avg_latency_ms": 119.61,
       "per_question": [
         {
           "id": "q01a",
@@ -10841,11 +10691,11 @@
         },
         {
           "id": "q10b",
-          "gold_source": "10",
+          "gold_source": "14",
           "question": "什么是符号式和命令式编程？不同深度学习框架是怎么选择的？",
           "returned": 8,
           "hit": true,
-          "first_rank": 8,
+          "first_rank": 1,
           "hit_count": 1,
           "precision": 0.125,
           "top1_sim": 0.5821,
@@ -11303,13 +11153,13 @@
         },
         {
           "id": "q20a",
-          "gold_source": "20",
+          "gold_source": "19",
           "question": "LSTM 和 GRU 是怎么缓解梯度消失问题的？",
           "returned": 8,
-          "hit": false,
-          "first_rank": null,
-          "hit_count": 0,
-          "precision": 0.0,
+          "hit": true,
+          "first_rank": 1,
+          "hit_count": 3,
+          "precision": 0.375,
           "top1_sim": 0.4279,
           "sources": [
             "19.循环神经网络.pptx",
@@ -11362,27 +11212,6 @@
             "24.注意力机制.pptx",
             "01.概述、线性代数和NDArray.pptx",
             "18.序列模型.pptx"
-          ]
-        },
-        {
-          "id": "q22b",
-          "gold_source": "22",
-          "question": "词向量的类比关系（比如国王 - 男人 + 女人 = 女王）是怎么产生的？",
-          "returned": 8,
-          "hit": true,
-          "first_rank": 1,
-          "hit_count": 2,
-          "precision": 0.25,
-          "top1_sim": 0.4432,
-          "sources": [
-            "22.嵌入向量, 词嵌入, 子词嵌入, 全局向量的词嵌入.pptx",
-            "22.嵌入向量, 词嵌入, 子词嵌入, 全局向量的词嵌入.pptx",
-            "01.概述、线性代数和NDArray.pptx",
-            "02.概率与统计.pptx",
-            "09.泛化表现，协变量偏移 和 对抗性数据.pptx",
-            "01.概述、线性代数和NDArray.pptx",
-            "18.序列模型.pptx",
-            "09.泛化表现，协变量偏移 和 对抗性数据.pptx"
           ]
         },
         {
@@ -11471,13 +11300,13 @@
         },
         {
           "id": "q25a",
-          "gold_source": "25",
+          "gold_source": "10",
           "question": "Adam 优化算法结合了哪些思想？",
           "returned": 8,
-          "hit": true,
-          "first_rank": 6,
-          "hit_count": 1,
-          "precision": 0.125,
+          "hit": false,
+          "first_rank": null,
+          "hit_count": 0,
+          "precision": 0.0,
           "top1_sim": 0.4254,
           "sources": [
             "04.线性方法、基础优化和层序回归.pptx",
@@ -11492,11 +11321,11 @@
         },
         {
           "id": "q25b",
-          "gold_source": "25",
+          "gold_source": "16",
           "question": "学习率调度有哪些常见做法？",
           "returned": 8,
           "hit": true,
-          "first_rank": 4,
+          "first_rank": 1,
           "hit_count": 1,
           "precision": 0.125,
           "top1_sim": 0.4197,
@@ -11515,13 +11344,13 @@
     },
     {
       "config": "k10+instr",
-      "n": 64,
-      "recall_at_k": 1.0,
-      "mrr": 0.8776,
-      "precision_at_k": 0.3,
+      "n": 63,
+      "recall_at_k": 0.9841,
+      "mrr": 0.913,
+      "precision_at_k": 0.3048,
       "avg_returned": 10,
-      "avg_top1_sim": 0.539,
-      "avg_latency_ms": 116.07,
+      "avg_top1_sim": 0.5405,
+      "avg_latency_ms": 119.65,
       "per_question": [
         {
           "id": "q01a",
@@ -12261,11 +12090,11 @@
         },
         {
           "id": "q10b",
-          "gold_source": "10",
+          "gold_source": "14",
           "question": "什么是符号式和命令式编程？不同深度学习框架是怎么选择的？",
           "returned": 10,
           "hit": true,
-          "first_rank": 8,
+          "first_rank": 1,
           "hit_count": 1,
           "precision": 0.1,
           "top1_sim": 0.5821,
@@ -12767,13 +12596,13 @@
         },
         {
           "id": "q20a",
-          "gold_source": "20",
+          "gold_source": "19",
           "question": "LSTM 和 GRU 是怎么缓解梯度消失问题的？",
           "returned": 10,
           "hit": true,
-          "first_rank": 9,
-          "hit_count": 1,
-          "precision": 0.1,
+          "first_rank": 1,
+          "hit_count": 3,
+          "precision": 0.3,
           "top1_sim": 0.4279,
           "sources": [
             "19.循环神经网络.pptx",
@@ -12832,29 +12661,6 @@
             "18.序列模型.pptx",
             "01.概述、线性代数和NDArray.pptx",
             "20.高级循环神经网络.pptx"
-          ]
-        },
-        {
-          "id": "q22b",
-          "gold_source": "22",
-          "question": "词向量的类比关系（比如国王 - 男人 + 女人 = 女王）是怎么产生的？",
-          "returned": 10,
-          "hit": true,
-          "first_rank": 1,
-          "hit_count": 2,
-          "precision": 0.2,
-          "top1_sim": 0.4432,
-          "sources": [
-            "22.嵌入向量, 词嵌入, 子词嵌入, 全局向量的词嵌入.pptx",
-            "22.嵌入向量, 词嵌入, 子词嵌入, 全局向量的词嵌入.pptx",
-            "01.概述、线性代数和NDArray.pptx",
-            "02.概率与统计.pptx",
-            "09.泛化表现，协变量偏移 和 对抗性数据.pptx",
-            "01.概述、线性代数和NDArray.pptx",
-            "18.序列模型.pptx",
-            "09.泛化表现，协变量偏移 和 对抗性数据.pptx",
-            "18.序列模型.pptx",
-            "12.LeNet, AlexNet, VGG 和 NiN.pptx"
           ]
         },
         {
@@ -12951,13 +12757,13 @@
         },
         {
           "id": "q25a",
-          "gold_source": "25",
+          "gold_source": "10",
           "question": "Adam 优化算法结合了哪些思想？",
           "returned": 10,
-          "hit": true,
-          "first_rank": 6,
-          "hit_count": 1,
-          "precision": 0.1,
+          "hit": false,
+          "first_rank": null,
+          "hit_count": 0,
+          "precision": 0.0,
           "top1_sim": 0.4254,
           "sources": [
             "04.线性方法、基础优化和层序回归.pptx",
@@ -12974,13 +12780,13 @@
         },
         {
           "id": "q25b",
-          "gold_source": "25",
+          "gold_source": "16",
           "question": "学习率调度有哪些常见做法？",
           "returned": 10,
           "hit": true,
-          "first_rank": 4,
-          "hit_count": 1,
-          "precision": 0.1,
+          "first_rank": 1,
+          "hit_count": 2,
+          "precision": 0.2,
           "top1_sim": 0.4197,
           "sources": [
             "16.目标检测，计算机视觉训练技巧.pptx",
@@ -13003,13 +12809,13 @@
       "threshold": 0.0,
       "in_kb": {
         "config": "k5+instr",
-        "n": 64,
-        "recall_at_k": 0.9375,
-        "mrr": 0.8688,
-        "precision_at_k": 0.4813,
+        "n": 63,
+        "recall_at_k": 0.9683,
+        "mrr": 0.9103,
+        "precision_at_k": 0.4921,
         "avg_returned": 5,
-        "avg_top1_sim": 0.539,
-        "avg_latency_ms": 115.41,
+        "avg_top1_sim": 0.5405,
+        "avg_latency_ms": 117.8,
         "per_question": [
           {
             "id": "q01a",
@@ -13589,13 +13395,13 @@
           },
           {
             "id": "q10b",
-            "gold_source": "10",
+            "gold_source": "14",
             "question": "什么是符号式和命令式编程？不同深度学习框架是怎么选择的？",
             "returned": 5,
-            "hit": false,
-            "first_rank": null,
-            "hit_count": 0,
-            "precision": 0.0,
+            "hit": true,
+            "first_rank": 1,
+            "hit_count": 1,
+            "precision": 0.2,
             "top1_sim": 0.5821,
             "sources": [
               "14.混合编程, 异步计算, 多GPU训练 - hf.pptx",
@@ -13985,13 +13791,13 @@
           },
           {
             "id": "q20a",
-            "gold_source": "20",
+            "gold_source": "19",
             "question": "LSTM 和 GRU 是怎么缓解梯度消失问题的？",
             "returned": 5,
-            "hit": false,
-            "first_rank": null,
-            "hit_count": 0,
-            "precision": 0.0,
+            "hit": true,
+            "first_rank": 1,
+            "hit_count": 2,
+            "precision": 0.4,
             "top1_sim": 0.4279,
             "sources": [
               "19.循环神经网络.pptx",
@@ -14035,24 +13841,6 @@
               "24.注意力机制.pptx",
               "18.序列模型.pptx",
               "24.注意力机制.pptx"
-            ]
-          },
-          {
-            "id": "q22b",
-            "gold_source": "22",
-            "question": "词向量的类比关系（比如国王 - 男人 + 女人 = 女王）是怎么产生的？",
-            "returned": 5,
-            "hit": true,
-            "first_rank": 1,
-            "hit_count": 2,
-            "precision": 0.4,
-            "top1_sim": 0.4432,
-            "sources": [
-              "22.嵌入向量, 词嵌入, 子词嵌入, 全局向量的词嵌入.pptx",
-              "22.嵌入向量, 词嵌入, 子词嵌入, 全局向量的词嵌入.pptx",
-              "01.概述、线性代数和NDArray.pptx",
-              "02.概率与统计.pptx",
-              "09.泛化表现，协变量偏移 和 对抗性数据.pptx"
             ]
           },
           {
@@ -14129,7 +13917,7 @@
           },
           {
             "id": "q25a",
-            "gold_source": "25",
+            "gold_source": "10",
             "question": "Adam 优化算法结合了哪些思想？",
             "returned": 5,
             "hit": false,
@@ -14147,11 +13935,11 @@
           },
           {
             "id": "q25b",
-            "gold_source": "25",
+            "gold_source": "16",
             "question": "学习率调度有哪些常见做法？",
             "returned": 5,
             "hit": true,
-            "first_rank": 4,
+            "first_rank": 1,
             "hit_count": 1,
             "precision": 0.2,
             "top1_sim": 0.4197,
@@ -14167,9 +13955,9 @@
       },
       "out_of_kb": {
         "config": "k5+instr",
-        "n": 8,
+        "n": 9,
         "avg_returned": 5,
-        "avg_top1_sim": 0.3593,
+        "avg_top1_sim": 0.3686,
         "max_top1_sim": 0.5456,
         "rows": [
           {
@@ -14219,6 +14007,12 @@
             "question": "帮我把这段话翻译成法语。",
             "returned": 5,
             "top1_sim": 0.3054
+          },
+          {
+            "id": "q22b",
+            "question": "词向量的类比关系（比如国王 - 男人 + 女人 = 女王）是怎么产生的？",
+            "returned": 5,
+            "top1_sim": 0.4432
           }
         ]
       }
@@ -14227,13 +14021,13 @@
       "threshold": 0.2,
       "in_kb": {
         "config": "k5+instr+th0.2",
-        "n": 64,
-        "recall_at_k": 0.9375,
-        "mrr": 0.8688,
-        "precision_at_k": 0.4813,
+        "n": 63,
+        "recall_at_k": 0.9683,
+        "mrr": 0.9103,
+        "precision_at_k": 0.4921,
         "avg_returned": 5,
-        "avg_top1_sim": 0.539,
-        "avg_latency_ms": 116.13,
+        "avg_top1_sim": 0.5405,
+        "avg_latency_ms": 118.14,
         "per_question": [
           {
             "id": "q01a",
@@ -14813,13 +14607,13 @@
           },
           {
             "id": "q10b",
-            "gold_source": "10",
+            "gold_source": "14",
             "question": "什么是符号式和命令式编程？不同深度学习框架是怎么选择的？",
             "returned": 5,
-            "hit": false,
-            "first_rank": null,
-            "hit_count": 0,
-            "precision": 0.0,
+            "hit": true,
+            "first_rank": 1,
+            "hit_count": 1,
+            "precision": 0.2,
             "top1_sim": 0.5821,
             "sources": [
               "14.混合编程, 异步计算, 多GPU训练 - hf.pptx",
@@ -15209,13 +15003,13 @@
           },
           {
             "id": "q20a",
-            "gold_source": "20",
+            "gold_source": "19",
             "question": "LSTM 和 GRU 是怎么缓解梯度消失问题的？",
             "returned": 5,
-            "hit": false,
-            "first_rank": null,
-            "hit_count": 0,
-            "precision": 0.0,
+            "hit": true,
+            "first_rank": 1,
+            "hit_count": 2,
+            "precision": 0.4,
             "top1_sim": 0.4279,
             "sources": [
               "19.循环神经网络.pptx",
@@ -15259,24 +15053,6 @@
               "24.注意力机制.pptx",
               "18.序列模型.pptx",
               "24.注意力机制.pptx"
-            ]
-          },
-          {
-            "id": "q22b",
-            "gold_source": "22",
-            "question": "词向量的类比关系（比如国王 - 男人 + 女人 = 女王）是怎么产生的？",
-            "returned": 5,
-            "hit": true,
-            "first_rank": 1,
-            "hit_count": 2,
-            "precision": 0.4,
-            "top1_sim": 0.4432,
-            "sources": [
-              "22.嵌入向量, 词嵌入, 子词嵌入, 全局向量的词嵌入.pptx",
-              "22.嵌入向量, 词嵌入, 子词嵌入, 全局向量的词嵌入.pptx",
-              "01.概述、线性代数和NDArray.pptx",
-              "02.概率与统计.pptx",
-              "09.泛化表现，协变量偏移 和 对抗性数据.pptx"
             ]
           },
           {
@@ -15353,7 +15129,7 @@
           },
           {
             "id": "q25a",
-            "gold_source": "25",
+            "gold_source": "10",
             "question": "Adam 优化算法结合了哪些思想？",
             "returned": 5,
             "hit": false,
@@ -15371,11 +15147,11 @@
           },
           {
             "id": "q25b",
-            "gold_source": "25",
+            "gold_source": "16",
             "question": "学习率调度有哪些常见做法？",
             "returned": 5,
             "hit": true,
-            "first_rank": 4,
+            "first_rank": 1,
             "hit_count": 1,
             "precision": 0.2,
             "top1_sim": 0.4197,
@@ -15391,9 +15167,9 @@
       },
       "out_of_kb": {
         "config": "k5+instr+th0.2",
-        "n": 8,
+        "n": 9,
         "avg_returned": 5,
-        "avg_top1_sim": 0.3593,
+        "avg_top1_sim": 0.3686,
         "max_top1_sim": 0.5456,
         "rows": [
           {
@@ -15443,6 +15219,12 @@
             "question": "帮我把这段话翻译成法语。",
             "returned": 5,
             "top1_sim": 0.3054
+          },
+          {
+            "id": "q22b",
+            "question": "词向量的类比关系（比如国王 - 男人 + 女人 = 女王）是怎么产生的？",
+            "returned": 5,
+            "top1_sim": 0.4432
           }
         ]
       }
@@ -15451,13 +15233,13 @@
       "threshold": 0.3,
       "in_kb": {
         "config": "k5+instr+th0.3",
-        "n": 64,
-        "recall_at_k": 0.9375,
-        "mrr": 0.8688,
-        "precision_at_k": 0.4813,
+        "n": 63,
+        "recall_at_k": 0.9683,
+        "mrr": 0.9103,
+        "precision_at_k": 0.4921,
         "avg_returned": 5,
-        "avg_top1_sim": 0.539,
-        "avg_latency_ms": 115.69,
+        "avg_top1_sim": 0.5405,
+        "avg_latency_ms": 118.2,
         "per_question": [
           {
             "id": "q01a",
@@ -16037,13 +15819,13 @@
           },
           {
             "id": "q10b",
-            "gold_source": "10",
+            "gold_source": "14",
             "question": "什么是符号式和命令式编程？不同深度学习框架是怎么选择的？",
             "returned": 5,
-            "hit": false,
-            "first_rank": null,
-            "hit_count": 0,
-            "precision": 0.0,
+            "hit": true,
+            "first_rank": 1,
+            "hit_count": 1,
+            "precision": 0.2,
             "top1_sim": 0.5821,
             "sources": [
               "14.混合编程, 异步计算, 多GPU训练 - hf.pptx",
@@ -16433,13 +16215,13 @@
           },
           {
             "id": "q20a",
-            "gold_source": "20",
+            "gold_source": "19",
             "question": "LSTM 和 GRU 是怎么缓解梯度消失问题的？",
             "returned": 5,
-            "hit": false,
-            "first_rank": null,
-            "hit_count": 0,
-            "precision": 0.0,
+            "hit": true,
+            "first_rank": 1,
+            "hit_count": 2,
+            "precision": 0.4,
             "top1_sim": 0.4279,
             "sources": [
               "19.循环神经网络.pptx",
@@ -16483,24 +16265,6 @@
               "24.注意力机制.pptx",
               "18.序列模型.pptx",
               "24.注意力机制.pptx"
-            ]
-          },
-          {
-            "id": "q22b",
-            "gold_source": "22",
-            "question": "词向量的类比关系（比如国王 - 男人 + 女人 = 女王）是怎么产生的？",
-            "returned": 5,
-            "hit": true,
-            "first_rank": 1,
-            "hit_count": 2,
-            "precision": 0.4,
-            "top1_sim": 0.4432,
-            "sources": [
-              "22.嵌入向量, 词嵌入, 子词嵌入, 全局向量的词嵌入.pptx",
-              "22.嵌入向量, 词嵌入, 子词嵌入, 全局向量的词嵌入.pptx",
-              "01.概述、线性代数和NDArray.pptx",
-              "02.概率与统计.pptx",
-              "09.泛化表现，协变量偏移 和 对抗性数据.pptx"
             ]
           },
           {
@@ -16577,7 +16341,7 @@
           },
           {
             "id": "q25a",
-            "gold_source": "25",
+            "gold_source": "10",
             "question": "Adam 优化算法结合了哪些思想？",
             "returned": 5,
             "hit": false,
@@ -16595,11 +16359,11 @@
           },
           {
             "id": "q25b",
-            "gold_source": "25",
+            "gold_source": "16",
             "question": "学习率调度有哪些常见做法？",
             "returned": 5,
             "hit": true,
-            "first_rank": 4,
+            "first_rank": 1,
             "hit_count": 1,
             "precision": 0.2,
             "top1_sim": 0.4197,
@@ -16615,9 +16379,9 @@
       },
       "out_of_kb": {
         "config": "k5+instr+th0.3",
-        "n": 8,
-        "avg_returned": 2.88,
-        "avg_top1_sim": 0.323,
+        "n": 9,
+        "avg_returned": 3.11,
+        "avg_top1_sim": 0.3363,
         "max_top1_sim": 0.5456,
         "rows": [
           {
@@ -16667,6 +16431,12 @@
             "question": "帮我把这段话翻译成法语。",
             "returned": 1,
             "top1_sim": 0.3054
+          },
+          {
+            "id": "q22b",
+            "question": "词向量的类比关系（比如国王 - 男人 + 女人 = 女王）是怎么产生的？",
+            "returned": 5,
+            "top1_sim": 0.4432
           }
         ]
       }
@@ -16675,13 +16445,13 @@
       "threshold": 0.4,
       "in_kb": {
         "config": "k5+instr+th0.4",
-        "n": 64,
-        "recall_at_k": 0.8906,
-        "mrr": 0.8469,
-        "precision_at_k": 0.5964,
-        "avg_returned": 3.95,
-        "avg_top1_sim": 0.5331,
-        "avg_latency_ms": 115.22,
+        "n": 63,
+        "recall_at_k": 0.9206,
+        "mrr": 0.8881,
+        "precision_at_k": 0.6064,
+        "avg_returned": 3.97,
+        "avg_top1_sim": 0.5345,
+        "avg_latency_ms": 117.98,
         "per_question": [
           {
             "id": "q01a",
@@ -17221,13 +16991,13 @@
           },
           {
             "id": "q10b",
-            "gold_source": "10",
+            "gold_source": "14",
             "question": "什么是符号式和命令式编程？不同深度学习框架是怎么选择的？",
             "returned": 5,
-            "hit": false,
-            "first_rank": null,
-            "hit_count": 0,
-            "precision": 0.0,
+            "hit": true,
+            "first_rank": 1,
+            "hit_count": 1,
+            "precision": 0.2,
             "top1_sim": 0.5821,
             "sources": [
               "14.混合编程, 异步计算, 多GPU训练 - hf.pptx",
@@ -17604,13 +17374,13 @@
           },
           {
             "id": "q20a",
-            "gold_source": "20",
+            "gold_source": "19",
             "question": "LSTM 和 GRU 是怎么缓解梯度消失问题的？",
             "returned": 2,
-            "hit": false,
-            "first_rank": null,
-            "hit_count": 0,
-            "precision": 0.0,
+            "hit": true,
+            "first_rank": 1,
+            "hit_count": 1,
+            "precision": 0.5,
             "top1_sim": 0.4279,
             "sources": [
               "19.循环神经网络.pptx",
@@ -17648,22 +17418,6 @@
             "sources": [
               "22.嵌入向量, 词嵌入, 子词嵌入, 全局向量的词嵌入.pptx",
               "22.嵌入向量, 词嵌入, 子词嵌入, 全局向量的词嵌入.pptx"
-            ]
-          },
-          {
-            "id": "q22b",
-            "gold_source": "22",
-            "question": "词向量的类比关系（比如国王 - 男人 + 女人 = 女王）是怎么产生的？",
-            "returned": 3,
-            "hit": true,
-            "first_rank": 1,
-            "hit_count": 2,
-            "precision": 0.6667,
-            "top1_sim": 0.4432,
-            "sources": [
-              "22.嵌入向量, 词嵌入, 子词嵌入, 全局向量的词嵌入.pptx",
-              "22.嵌入向量, 词嵌入, 子词嵌入, 全局向量的词嵌入.pptx",
-              "01.概述、线性代数和NDArray.pptx"
             ]
           },
           {
@@ -17733,7 +17487,7 @@
           },
           {
             "id": "q25a",
-            "gold_source": "25",
+            "gold_source": "10",
             "question": "Adam 优化算法结合了哪些思想？",
             "returned": 5,
             "hit": false,
@@ -17751,11 +17505,11 @@
           },
           {
             "id": "q25b",
-            "gold_source": "25",
+            "gold_source": "16",
             "question": "学习率调度有哪些常见做法？",
             "returned": 5,
             "hit": true,
-            "first_rank": 4,
+            "first_rank": 1,
             "hit_count": 1,
             "precision": 0.2,
             "top1_sim": 0.4197,
@@ -17771,9 +17525,9 @@
       },
       "out_of_kb": {
         "config": "k5+instr+th0.4",
-        "n": 8,
-        "avg_returned": 0.62,
-        "avg_top1_sim": 0.0682,
+        "n": 9,
+        "avg_returned": 0.89,
+        "avg_top1_sim": 0.1099,
         "max_top1_sim": 0.5456,
         "rows": [
           {
@@ -17823,6 +17577,12 @@
             "question": "帮我把这段话翻译成法语。",
             "returned": 0,
             "top1_sim": 0.0
+          },
+          {
+            "id": "q22b",
+            "question": "词向量的类比关系（比如国王 - 男人 + 女人 = 女王）是怎么产生的？",
+            "returned": 3,
+            "top1_sim": 0.4432
           }
         ]
       }
@@ -17831,13 +17591,13 @@
       "threshold": 0.5,
       "in_kb": {
         "config": "k5+instr+th0.5",
-        "n": 64,
-        "recall_at_k": 0.6562,
-        "mrr": 0.6562,
-        "precision_at_k": 0.5555,
-        "avg_returned": 1.8,
-        "avg_top1_sim": 0.4112,
-        "avg_latency_ms": 118.01,
+        "n": 63,
+        "recall_at_k": 0.6825,
+        "mrr": 0.6825,
+        "precision_at_k": 0.5802,
+        "avg_returned": 1.83,
+        "avg_top1_sim": 0.4177,
+        "avg_latency_ms": 118.24,
         "per_question": [
           {
             "id": "q01a",
@@ -18299,13 +18059,13 @@
           },
           {
             "id": "q10b",
-            "gold_source": "10",
+            "gold_source": "14",
             "question": "什么是符号式和命令式编程？不同深度学习框架是怎么选择的？",
             "returned": 1,
-            "hit": false,
-            "first_rank": null,
-            "hit_count": 0,
-            "precision": 0.0,
+            "hit": true,
+            "first_rank": 1,
+            "hit_count": 1,
+            "precision": 1.0,
             "top1_sim": 0.5821,
             "sources": [
               "14.混合编程, 异步计算, 多GPU训练 - hf.pptx"
@@ -18633,7 +18393,7 @@
           },
           {
             "id": "q20a",
-            "gold_source": "20",
+            "gold_source": "19",
             "question": "LSTM 和 GRU 是怎么缓解梯度消失问题的？",
             "returned": 0,
             "hit": false,
@@ -18675,18 +18435,6 @@
               "22.嵌入向量, 词嵌入, 子词嵌入, 全局向量的词嵌入.pptx",
               "22.嵌入向量, 词嵌入, 子词嵌入, 全局向量的词嵌入.pptx"
             ]
-          },
-          {
-            "id": "q22b",
-            "gold_source": "22",
-            "question": "词向量的类比关系（比如国王 - 男人 + 女人 = 女王）是怎么产生的？",
-            "returned": 0,
-            "hit": false,
-            "first_rank": null,
-            "hit_count": 0,
-            "precision": 0.0,
-            "top1_sim": 0.0,
-            "sources": []
           },
           {
             "id": "q23a",
@@ -18746,7 +18494,7 @@
           },
           {
             "id": "q25a",
-            "gold_source": "25",
+            "gold_source": "10",
             "question": "Adam 优化算法结合了哪些思想？",
             "returned": 0,
             "hit": false,
@@ -18758,7 +18506,7 @@
           },
           {
             "id": "q25b",
-            "gold_source": "25",
+            "gold_source": "16",
             "question": "学习率调度有哪些常见做法？",
             "returned": 0,
             "hit": false,
@@ -18772,9 +18520,9 @@
       },
       "out_of_kb": {
         "config": "k5+instr+th0.5",
-        "n": 8,
-        "avg_returned": 0.25,
-        "avg_top1_sim": 0.0682,
+        "n": 9,
+        "avg_returned": 0.22,
+        "avg_top1_sim": 0.0606,
         "max_top1_sim": 0.5456,
         "rows": [
           {
@@ -18822,6 +18570,12 @@
           {
             "id": "o08",
             "question": "帮我把这段话翻译成法语。",
+            "returned": 0,
+            "top1_sim": 0.0
+          },
+          {
+            "id": "q22b",
+            "question": "词向量的类比关系（比如国王 - 男人 + 女人 = 女王）是怎么产生的？",
             "returned": 0,
             "top1_sim": 0.0
           }

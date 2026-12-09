@@ -1,0 +1,1208 @@
+{
+  "judge_model": "deepseek-chat",
+  "rubric": {
+    "correctness": "1-5 事实正确性",
+    "completeness": "1-5 关键点覆盖",
+    "hallucination": "0/1/2 编造程度",
+    "reference": "金标讲义原文节选（前 2600 字）"
+  },
+  "rag": {
+    "n": 64,
+    "parse_fail": 0,
+    "correctness_mean": 4.156,
+    "correctness_median": 4.0,
+    "completeness_mean": 3.922,
+    "hallucination_mean": 0.703,
+    "hallucination_free_rate": 0.3906,
+    "severe_hallucination_rate": 0.0938,
+    "abstain_rate": 0.0156,
+    "correctness_dist": {
+      "1": 0,
+      "2": 1,
+      "3": 11,
+      "4": 29,
+      "5": 23
+    }
+  },
+  "pure_llm": {
+    "n": 64,
+    "parse_fail": 0,
+    "correctness_mean": 4,
+    "correctness_median": 4.0,
+    "completeness_mean": 3.609,
+    "hallucination_mean": 0.734,
+    "hallucination_free_rate": 0.2656,
+    "severe_hallucination_rate": 0.0,
+    "abstain_rate": 0.0156,
+    "correctness_dist": {
+      "1": 0,
+      "2": 0,
+      "3": 15,
+      "4": 34,
+      "5": 15
+    }
+  },
+  "paired": {
+    "n": 64,
+    "wins": 20,
+    "losses": 11,
+    "ties": 33,
+    "mean_diff": 0.156
+  },
+  "rag_scores": [
+    {
+      "id": "q16b",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 4,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "主要技巧正确，但随机批量调整形状资料未提及"
+    },
+    {
+      "id": "q07b",
+      "ok": true,
+      "correctness": 3,
+      "completeness": 3,
+      "hallucination": 0,
+      "abstained": false,
+      "reason": "算法步骤正确，但称资料未给K值，实际资料写明5-10"
+    },
+    {
+      "id": "q22b",
+      "ok": true,
+      "correctness": 3,
+      "completeness": 3,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "方向合理但参考资料未讲类比机制，含少量无依据细节"
+    },
+    {
+      "id": "q05b",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 4,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "方向正确，但后验公式写反且回答末尾截断"
+    },
+    {
+      "id": "q08c",
+      "ok": true,
+      "correctness": 5,
+      "completeness": 4,
+      "hallucination": 0,
+      "abstained": false,
+      "reason": "内容与资料一致，覆盖主要手段，但回答被截断未完整"
+    },
+    {
+      "id": "q08a",
+      "ok": true,
+      "correctness": 5,
+      "completeness": 5,
+      "hallucination": 0,
+      "abstained": false,
+      "reason": "定义与问题均与资料一致，覆盖爆炸与消失的关键点"
+    },
+    {
+      "id": "q14a",
+      "ok": true,
+      "correctness": 3,
+      "completeness": 3,
+      "hallucination": 2,
+      "abstained": false,
+      "reason": "多GPU部分基本符合，但异步计算未展开，且编造了公式与来源标注"
+    },
+    {
+      "id": "q12a",
+      "ok": true,
+      "correctness": 5,
+      "completeness": 3,
+      "hallucination": 0,
+      "abstained": false,
+      "reason": "前三部分准确，但NiN部分缺失，未覆盖1x1卷积与全局池化"
+    },
+    {
+      "id": "q02c",
+      "ok": true,
+      "correctness": 5,
+      "completeness": 5,
+      "hallucination": 0,
+      "abstained": false,
+      "reason": "准确引用资料数据，正确用贝叶斯法则计算并解释直觉误区"
+    },
+    {
+      "id": "q24a",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 4,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "核心思想与加权求和基本正确，但引用了资料中未出现的语句，且softmax公式为补充内容"
+    },
+    {
+      "id": "q03a",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 4,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "标量与向量链式法则基本正确，但雅可比矩阵维度等细节资料未明确给出"
+    },
+    {
+      "id": "q11a",
+      "ok": true,
+      "correctness": 5,
+      "completeness": 5,
+      "hallucination": 0,
+      "abstained": false,
+      "reason": "两原则与参数量例子均与资料一致，无编造"
+    },
+    {
+      "id": "q01a",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 3,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "定义正确但关系部分缺失，引用来源名称资料中未出现"
+    },
+    {
+      "id": "q02d",
+      "ok": true,
+      "correctness": 3,
+      "completeness": 3,
+      "hallucination": 2,
+      "abstained": false,
+      "reason": "定理表述基本对，但采样方法、softmax、复杂度等细节资料无依据，属编造"
+    },
+    {
+      "id": "q20a",
+      "ok": true,
+      "correctness": 2,
+      "completeness": 2,
+      "hallucination": 2,
+      "abstained": false,
+      "reason": "参考资料未涉及LSTM/GRU门控细节，回答大量编造且引用不存在的来源"
+    },
+    {
+      "id": "q07c",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 4,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "定义与复杂度关系正确，但VCdim=N+1资料未明确给出，属轻微编造"
+    },
+    {
+      "id": "q08b",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 4,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "动机与框架符合资料，但未给出Xavier具体公式，属轻微细节编造"
+    },
+    {
+      "id": "q11d",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 4,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "核心作用正确，但引用来源和部分细节超出参考资料"
+    },
+    {
+      "id": "q09a",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 3,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "定义正确，例子部分有依据但表述略泛，回答被截断"
+    },
+    {
+      "id": "q04a",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 3,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "模型与平方损失正确，但训练过程称资料未展开，实际资料有SGD描述；引用来源名称资料中无"
+    },
+    {
+      "id": "q18a",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 4,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "核心概念与资料一致，但部分表述如i.i.d.和公式属合理补充，末尾截断"
+    },
+    {
+      "id": "q23a",
+      "ok": true,
+      "correctness": 5,
+      "completeness": 5,
+      "hallucination": 0,
+      "abstained": false,
+      "reason": "准确覆盖编码器解码器职责、结构及训练方式，均与资料一致"
+    },
+    {
+      "id": "q03c",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 4,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "核心定义与反向传播依据正确，但并行优化和来源引用缺乏资料依据"
+    },
+    {
+      "id": "q07e",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 4,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "方向正确，但部分机制细节为自行补充，资料仅给概要"
+    },
+    {
+      "id": "q24b",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 4,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "核心区别正确，但普通注意力跨序列等表述资料未明确支持"
+    },
+    {
+      "id": "q07d",
+      "ok": true,
+      "correctness": 5,
+      "completeness": 5,
+      "hallucination": 0,
+      "abstained": false,
+      "reason": "定义、效用、二维感知机VC维=3均与资料一致"
+    },
+    {
+      "id": "q14b",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 3,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "数据并行与自动并行描述基本准确，但回答被截断，未覆盖分布式训练等策略，且部分细节如带宽数值表述略有出入"
+    },
+    {
+      "id": "q06a",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 5,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "核心事实与资料一致，但VC维内容资料未涉及"
+    },
+    {
+      "id": "q01b",
+      "ok": true,
+      "correctness": 5,
+      "completeness": 5,
+      "hallucination": 0,
+      "abstained": false,
+      "reason": "正交定义与线性组合结论均与资料一致，覆盖完整"
+    },
+    {
+      "id": "q07a",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 4,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "核心定义与例子正确，但引用来源和风险理论超出参考资料"
+    },
+    {
+      "id": "q13b",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 4,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "主旨与资料一致，但残差块设计细节覆盖不足，个别表述略有引申"
+    },
+    {
+      "id": "q09b",
+      "ok": true,
+      "correctness": 5,
+      "completeness": 5,
+      "hallucination": 0,
+      "abstained": false,
+      "reason": "准确区分p(x)与p(y)变化，引用资料例子与校正思路，无编造"
+    },
+    {
+      "id": "q16a",
+      "ok": true,
+      "correctness": 5,
+      "completeness": 5,
+      "hallucination": 0,
+      "abstained": false,
+      "reason": "准确引用资料，区分定位与分类，概念无误"
+    },
+    {
+      "id": "q05c",
+      "ok": true,
+      "correctness": 3,
+      "completeness": 3,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "资料仅列损失名称，回答补充的定义与场景多无依据，Huber未写完"
+    },
+    {
+      "id": "q10a",
+      "ok": true,
+      "correctness": 5,
+      "completeness": 5,
+      "hallucination": 0,
+      "abstained": false,
+      "reason": "各框架优缺点均与讲义原文一致，覆盖完整，无编造"
+    },
+    {
+      "id": "q02b",
+      "ok": true,
+      "correctness": 5,
+      "completeness": 5,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "假设与参数估计均符合资料，公式细节属合理补充"
+    },
+    {
+      "id": "q04c",
+      "ok": true,
+      "correctness": 5,
+      "completeness": 5,
+      "hallucination": 0,
+      "abstained": false,
+      "reason": "准确覆盖回归分类区别及softmax作用，与资料一致"
+    },
+    {
+      "id": "q12c",
+      "ok": true,
+      "correctness": 5,
+      "completeness": 5,
+      "hallucination": 0,
+      "abstained": false,
+      "reason": "准确覆盖重复VGG块、小卷积核更深更窄、块重复得不同架构等要点"
+    },
+    {
+      "id": "q15b",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 3,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "原则正确但分层学习率表格属资料外推导"
+    },
+    {
+      "id": "q06c",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 4,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "sigmoid与tanh范围准确，ReLU范围资料未明确，部分梯度细节超出资料"
+    },
+    {
+      "id": "q20b",
+      "ok": true,
+      "correctness": 5,
+      "completeness": 4,
+      "hallucination": 0,
+      "abstained": false,
+      "reason": "定义与结构对比准确，双向部分因截断略欠完整"
+    },
+    {
+      "id": "q25b",
+      "ok": true,
+      "correctness": 3,
+      "completeness": 3,
+      "hallucination": 2,
+      "abstained": false,
+      "reason": "回答引用资料外内容，参考资料未涉及具体调度方法"
+    },
+    {
+      "id": "q22a",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 4,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "定义与模型介绍基本符合资料，但独热编码缺陷等细节资料未明确，属轻微补充"
+    },
+    {
+      "id": "q02a",
+      "ok": true,
+      "correctness": 5,
+      "completeness": 5,
+      "hallucination": 0,
+      "abstained": false,
+      "reason": "公式与联合概率关系正确，符合资料要点"
+    },
+    {
+      "id": "q11c",
+      "ok": true,
+      "correctness": 5,
+      "completeness": 5,
+      "hallucination": 0,
+      "abstained": false,
+      "reason": "准确覆盖多输入通道求和与多输出通道卷积核规则，与资料一致"
+    },
+    {
+      "id": "q12b",
+      "ok": true,
+      "correctness": 5,
+      "completeness": 5,
+      "hallucination": 0,
+      "abstained": false,
+      "reason": "准确覆盖结构、ReLU、丢弃法、数据增强等要点，与资料一致"
+    },
+    {
+      "id": "q03b",
+      "ok": true,
+      "correctness": 3,
+      "completeness": 3,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "AD定义准确，但符号/数值微分细节多为资料外补充，且称AD结合二者优点无依据"
+    },
+    {
+      "id": "q11b",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 4,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "填充步幅作用基本正确，但引用资料外内容且公式未在资料中"
+    },
+    {
+      "id": "q18b",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 3,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "符号化与三种编码基本符合资料，但词向量类比来源存疑且未深入向量化"
+    },
+    {
+      "id": "q06b",
+      "ok": true,
+      "correctness": 5,
+      "completeness": 4,
+      "hallucination": 0,
+      "abstained": false,
+      "reason": "准确说明线性堆叠等价单层及XOR问题，回答末尾被截断略欠完整"
+    },
+    {
+      "id": "q19a",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 4,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "结构要点与课件一致，公式为补充但已声明，略有编造"
+    },
+    {
+      "id": "q13c",
+      "ok": true,
+      "correctness": 5,
+      "completeness": 5,
+      "hallucination": 0,
+      "abstained": false,
+      "reason": "准确覆盖多路径、多尺度、效率等动机，与资料一致"
+    },
+    {
+      "id": "q23b",
+      "ok": true,
+      "correctness": 3,
+      "completeness": 3,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "引用24章内容不在参考资料中，且未完整覆盖注意力动机"
+    },
+    {
+      "id": "q10b",
+      "ok": true,
+      "correctness": 3,
+      "completeness": 3,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "编程定义基本合理但引用非参考资料；框架选择仅提混合，缺各框架对比"
+    },
+    {
+      "id": "q13a",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 4,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "核心概念与动机基本符合资料，但公式细节和'更大学习率'属资料外补充"
+    },
+    {
+      "id": "q01c",
+      "ok": true,
+      "correctness": 5,
+      "completeness": 5,
+      "hallucination": 0,
+      "abstained": false,
+      "reason": "定义与作用均与资料一致，覆盖维度示例、GPU与自动求梯度等要点"
+    },
+    {
+      "id": "q19b",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 3,
+      "hallucination": 2,
+      "abstained": false,
+      "reason": "梯度不稳定正确，但过拟合及正则化细节资料未涉及，属编造"
+    },
+    {
+      "id": "q09c",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 4,
+      "hallucination": 0,
+      "abstained": false,
+      "reason": "定义与协变量偏移解释基本符合资料，但对抗性数据与语音识别例子关联略牵强"
+    },
+    {
+      "id": "q15a",
+      "ok": true,
+      "correctness": 5,
+      "completeness": 3,
+      "hallucination": 0,
+      "abstained": false,
+      "reason": "概念与做法准确，但第三部分未完成，小数据原因覆盖不足"
+    },
+    {
+      "id": "q05a",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 3,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "MLE概念与均值估计正确，但方差估计缺失且公式为补充内容"
+    },
+    {
+      "id": "q25a",
+      "ok": true,
+      "correctness": 3,
+      "completeness": 1,
+      "hallucination": 0,
+      "abstained": true,
+      "reason": "资料确无Adam内容，回答如实说明未编造，但未覆盖问题要点"
+    },
+    {
+      "id": "q03d",
+      "ok": true,
+      "correctness": 5,
+      "completeness": 5,
+      "hallucination": 0,
+      "abstained": false,
+      "reason": "准确覆盖正向算值存中间值、反向逆向算梯度，与资料一致"
+    },
+    {
+      "id": "q10c",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 5,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "核心事实正确，但补充了资料外的模型名称等细节"
+    },
+    {
+      "id": "q04b",
+      "ok": true,
+      "correctness": 3,
+      "completeness": 3,
+      "hallucination": 2,
+      "abstained": false,
+      "reason": "核心定义正确，但引用来源资料未提供，批量选择缺讲义要点"
+    }
+  ],
+  "pure_scores": [
+    {
+      "id": "q01b",
+      "ok": true,
+      "correctness": 5,
+      "completeness": 5,
+      "hallucination": 0,
+      "abstained": false,
+      "reason": "正交定义与线性组合性质均正确，与参考资料一致"
+    },
+    {
+      "id": "q02b",
+      "ok": true,
+      "correctness": 5,
+      "completeness": 4,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "核心假设与参数估计方向正确，但补充了资料未涉及的词袋等细节"
+    },
+    {
+      "id": "q25b",
+      "ok": true,
+      "correctness": 3,
+      "completeness": 2,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "参考资料仅提及学习率选择，未列调度策略；回答内容无依据但属常识"
+    },
+    {
+      "id": "q16b",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 3,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "涵盖标签平滑、学习率预热、余弦衰减等，但缺混合训练数据、同步BN，且含资料外内容"
+    },
+    {
+      "id": "q11c",
+      "ok": true,
+      "correctness": 5,
+      "completeness": 4,
+      "hallucination": 0,
+      "abstained": false,
+      "reason": "多输入通道逐通道卷积后求和、多输出通道用多个独立卷积核，均与资料一致；回答末尾被截断，公式未完整。"
+    },
+    {
+      "id": "q23a",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 4,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "编码器压缩输入为中间表示、解码器生成输出，与资料一致；上下文向量等细节资料未明说"
+    },
+    {
+      "id": "q01c",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 4,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "核心定义与作用符合资料，但补充了资料未提的dtype、自动求导细节"
+    },
+    {
+      "id": "q09c",
+      "ok": true,
+      "correctness": 3,
+      "completeness": 3,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "定义方向对但含资料外补充，未用讲义Alexa示例，语音机制多为自补"
+    },
+    {
+      "id": "q10a",
+      "ok": true,
+      "correctness": 3,
+      "completeness": 3,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "部分与讲义一致，但多处通用知识补充无依据，且回答未完成"
+    },
+    {
+      "id": "q11d",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 4,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "核心作用与资料一致，但扩大感受野等为资料外补充"
+    },
+    {
+      "id": "q02a",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 4,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "公式与联合概率关系正确，但称未收到资料属编造"
+    },
+    {
+      "id": "q20a",
+      "ok": true,
+      "correctness": 3,
+      "completeness": 2,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "参考资料未涉及LSTM/GRU门控细节，回答内容无依据但方向合理，且未完成"
+    },
+    {
+      "id": "q18a",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 4,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "方向正确，但部分内容超出参考资料且未覆盖马尔可夫/HMM等要点"
+    },
+    {
+      "id": "q09b",
+      "ok": true,
+      "correctness": 5,
+      "completeness": 5,
+      "hallucination": 0,
+      "abstained": false,
+      "reason": "定义与参考资料一致，对比清晰，例子合理"
+    },
+    {
+      "id": "q15b",
+      "ok": true,
+      "correctness": 3,
+      "completeness": 2,
+      "hallucination": 1,
+      "abstained": true,
+      "reason": "资料仅提较小学习率与修复底层，未涉及分层设置；回答基于通用知识补充"
+    },
+    {
+      "id": "q10c",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 4,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "Gluon定位与工具包要点基本符合资料，但补充了资料外的细节"
+    },
+    {
+      "id": "q07a",
+      "ok": true,
+      "correctness": 5,
+      "completeness": 5,
+      "hallucination": 0,
+      "abstained": false,
+      "reason": "定义与过拟合解释均与讲义一致，覆盖关键点"
+    },
+    {
+      "id": "q13c",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 4,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "多尺度并行拼接、降维控计算量符合资料；宽度/梯度消失等属补充"
+    },
+    {
+      "id": "q08c",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 3,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "初始化、激活函数、归一化、残差连接均符合资料；输入标准化与He初始化资料未提，属补充"
+    },
+    {
+      "id": "q07b",
+      "ok": true,
+      "correctness": 5,
+      "completeness": 5,
+      "hallucination": 0,
+      "abstained": false,
+      "reason": "定义、步骤、K取值均与参考资料一致，无编造"
+    },
+    {
+      "id": "q04c",
+      "ok": true,
+      "correctness": 5,
+      "completeness": 4,
+      "hallucination": 0,
+      "abstained": false,
+      "reason": "回归连续值、分类离散类别及softmax作用均与资料一致，回答被截断略欠完整"
+    },
+    {
+      "id": "q03c",
+      "ok": true,
+      "correctness": 5,
+      "completeness": 4,
+      "hallucination": 0,
+      "abstained": false,
+      "reason": "定义与拆解基本运算、DAG、链式法则均与资料一致，但未提显性/隐性构造及复杂度"
+    },
+    {
+      "id": "q04a",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 3,
+      "hallucination": 0,
+      "abstained": false,
+      "reason": "模型与平方损失正确，但训练过程未展开且回答被截断"
+    },
+    {
+      "id": "q06a",
+      "ok": true,
+      "correctness": 5,
+      "completeness": 4,
+      "hallucination": 0,
+      "abstained": false,
+      "reason": "定义与XOR线性不可分解释正确，但回答被截断未完整展开"
+    },
+    {
+      "id": "q24a",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 4,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "核心思想与QKV加权聚合符合讲义，但缩放点积等细节资料未提及"
+    },
+    {
+      "id": "q01a",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 3,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "定义正确但参考资料仅提及点积和矩阵相乘概念，未给出公式细节"
+    },
+    {
+      "id": "q15a",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 4,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "定义与要点基本符合讲义，但补充了讲义未涉及的BERT等例子"
+    },
+    {
+      "id": "q22b",
+      "ok": true,
+      "correctness": 3,
+      "completeness": 3,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "资料未涉及类比关系，回答基于通用知识补充，方向合理但无资料依据"
+    },
+    {
+      "id": "q12b",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 4,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "主要改进与资料一致，但LRN及部分细节资料未提及"
+    },
+    {
+      "id": "q24b",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 4,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "定义与区别基本正确，但部分细节如缩放因子、输出长度等资料未涉及"
+    },
+    {
+      "id": "q16a",
+      "ok": true,
+      "correctness": 5,
+      "completeness": 5,
+      "hallucination": 0,
+      "abstained": false,
+      "reason": "准确区分分类与检测，含边界框、多目标、IoU/NMS，与资料一致"
+    },
+    {
+      "id": "q13a",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 4,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "定义与动机基本符合讲义，但称未提供资料属误判，且部分细节讲义未涉及"
+    },
+    {
+      "id": "q03a",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 3,
+      "hallucination": 0,
+      "abstained": false,
+      "reason": "标量链式法则正确，向量推广方向对但未完整展开，参考资料较简略"
+    },
+    {
+      "id": "q07d",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 3,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "定义与作用基本正确，但未答二维感知机VC维为3"
+    },
+    {
+      "id": "q02c",
+      "ok": true,
+      "correctness": 5,
+      "completeness": 5,
+      "hallucination": 0,
+      "abstained": false,
+      "reason": "准确运用贝叶斯与基础概率解释假阳性，与讲义一致"
+    },
+    {
+      "id": "q06c",
+      "ok": true,
+      "correctness": 5,
+      "completeness": 4,
+      "hallucination": 0,
+      "abstained": false,
+      "reason": "输出范围与参考资料一致，特点补充合理但资料未详述"
+    },
+    {
+      "id": "q18b",
+      "ok": true,
+      "correctness": 3,
+      "completeness": 2,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "回答未涉及参考资料中的符号化、字符/单词编码、字节对编码等关键内容，且方法多为通用知识补充"
+    },
+    {
+      "id": "q10b",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 3,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "概念解释基本正确，但框架选择部分未覆盖讲义中各框架具体特点"
+    },
+    {
+      "id": "q05b",
+      "ok": true,
+      "correctness": 5,
+      "completeness": 4,
+      "hallucination": 0,
+      "abstained": false,
+      "reason": "定义与区别正确，后验作用说明清楚，但回答被截断未完整举例"
+    },
+    {
+      "id": "q05c",
+      "ok": true,
+      "correctness": 3,
+      "completeness": 3,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "参考资料仅列损失函数名称，未给具体特点，回答细节多无依据但方向合理"
+    },
+    {
+      "id": "q14a",
+      "ok": true,
+      "correctness": 3,
+      "completeness": 2,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "并行部分基本合理但缺异步计算，且引入资料外细节"
+    },
+    {
+      "id": "q13b",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 4,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "残差块设计与跳跃连接符合资料，但退化现象、梯度高速公路等细节资料未涉及"
+    },
+    {
+      "id": "q09a",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 4,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "定义与例子基本符合讲义，但部分例子为自行补充，讲义未明确列出"
+    },
+    {
+      "id": "q14b",
+      "ok": true,
+      "correctness": 3,
+      "completeness": 3,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "数据并行与讲义一致，但模型/流水线/张量并行属补充内容，且回答称无参考资料"
+    },
+    {
+      "id": "q04b",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 4,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "定义与批量选择基本符合讲义，但补充了讲义未提的正则化等细节"
+    },
+    {
+      "id": "q07e",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 3,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "权重衰减与丢弃法解释基本正确，但资料仅提及概念未给公式细节，部分内容属补充"
+    },
+    {
+      "id": "q12a",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 3,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "LeNet/AlexNet描述基本符合资料，但未覆盖VGG和NiN，且称无参考资料"
+    },
+    {
+      "id": "q03d",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 4,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "方向正确，但引用来源资料中无，且反向传播内容被截断"
+    },
+    {
+      "id": "q02d",
+      "ok": true,
+      "correctness": 3,
+      "completeness": 3,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "定义正确但参考资料未给出CLT具体内容，且未说明采样关系"
+    },
+    {
+      "id": "q07c",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 4,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "定义与复杂度影响基本符合讲义，但偏差-方差分解等为讲义外补充"
+    },
+    {
+      "id": "q19b",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 4,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "梯度不稳定与截断BPTT符合资料，但补充了资料外的裁剪、LSTM等细节"
+    },
+    {
+      "id": "q06b",
+      "ok": true,
+      "correctness": 5,
+      "completeness": 5,
+      "hallucination": 0,
+      "abstained": false,
+      "reason": "准确说明线性复合仍线性、网络退化、XOR不可分，与讲义一致"
+    },
+    {
+      "id": "q11b",
+      "ok": true,
+      "correctness": 5,
+      "completeness": 5,
+      "hallucination": 0,
+      "abstained": false,
+      "reason": "填充与步幅作用及输出公式均正确，覆盖关键点"
+    },
+    {
+      "id": "q12c",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 4,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "核心思想与参考资料一致，但补充了资料未涉及的参数计算等细节"
+    },
+    {
+      "id": "q05a",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 3,
+      "hallucination": 0,
+      "abstained": false,
+      "reason": "定义与对数似然正确，但回答截断，未完成均值方差估计推导"
+    },
+    {
+      "id": "q11a",
+      "ok": true,
+      "correctness": 3,
+      "completeness": 3,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "原则表述为局部连接和权值共享，与讲义平移不变性/局部性不完全一致；参数量例子方向对但未用讲义36M/3.6B数据"
+    },
+    {
+      "id": "q08b",
+      "ok": true,
+      "correctness": 3,
+      "completeness": 3,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "方向正确但具体公式与提出者资料未载，属外部补充"
+    },
+    {
+      "id": "q19a",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 4,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "结构描述基本符合讲义，但具体公式与激活函数细节为补充内容"
+    },
+    {
+      "id": "q25a",
+      "ok": true,
+      "correctness": 3,
+      "completeness": 2,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "参考资料未涉及Adam，无法核实；回答内容属常识但无依据"
+    },
+    {
+      "id": "q20b",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 3,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "深度RNN定义与资料一致，双向RNN回答被截断未完成"
+    },
+    {
+      "id": "q03b",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 3,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "AD定义与资料一致，但数值/符号微分细节资料未涉及，属补充常识"
+    },
+    {
+      "id": "q08a",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 4,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "定义与问题基本符合讲义，但补充了讲义未涉及的RNN、Sigmoid导数0.25等细节"
+    },
+    {
+      "id": "q23b",
+      "ok": true,
+      "correctness": 3,
+      "completeness": 3,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "参考资料未涉及注意力机制，回答内容无依据但属常识性补充"
+    },
+    {
+      "id": "q22a",
+      "ok": true,
+      "correctness": 4,
+      "completeness": 4,
+      "hallucination": 1,
+      "abstained": false,
+      "reason": "定义与动机基本正确，但国王类比等细节资料未涉及"
+    }
+  ]
+}

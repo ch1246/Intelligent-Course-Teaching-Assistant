@@ -1,24 +1,24 @@
 {
   "rag": {
-    "n": 64,
-    "grounded_gold_mean": 0.2764,
-    "grounded_gold_median": 0.28,
+    "n": 63,
+    "grounded_gold_mean": 0.2944,
+    "grounded_gold_median": 0.2857,
     "cited_count": 56,
-    "cite_precision": 0.9464,
-    "cite_attempt_rate": 0.875
+    "cite_precision": 0.9821,
+    "cite_attempt_rate": 0.8889
   },
   "pure_llm": {
-    "n": 64,
-    "grounded_gold_mean": 0.0414,
-    "grounded_gold_median": 0.037,
+    "n": 63,
+    "grounded_gold_mean": 0.0427,
+    "grounded_gold_median": 0.0377,
     "cited_count": 6,
     "cite_precision": 0.0,
-    "cite_attempt_rate": 0.0938
+    "cite_attempt_rate": 0.0952
   },
   "paired": {
-    "wins": 59,
+    "wins": 60,
     "losses": 2,
-    "ties": 3
+    "ties": 1
   },
   "rag_rows": [
     {
@@ -207,15 +207,15 @@
     },
     {
       "id": "q10b",
-      "gold": "10",
-      "grounded_gold": 0.0,
+      "gold": "14",
+      "grounded_gold": 0.5294,
       "n_cites": 2,
-      "cite_correct": false,
+      "cite_correct": true,
       "answer_len": 956
     },
     {
       "id": "q25a",
-      "gold": "25",
+      "gold": "10",
       "grounded_gold": 0.0263,
       "n_cites": 0,
       "cite_correct": null,
@@ -268,14 +268,6 @@
       "n_cites": 3,
       "cite_correct": true,
       "answer_len": 959
-    },
-    {
-      "id": "q22b",
-      "gold": "22",
-      "grounded_gold": 0.0,
-      "n_cites": 0,
-      "cite_correct": null,
-      "answer_len": 980
     },
     {
       "id": "q01a",
@@ -343,8 +335,8 @@
     },
     {
       "id": "q25b",
-      "gold": "25",
-      "grounded_gold": 0.1042,
+      "gold": "16",
+      "grounded_gold": 0.3542,
       "n_cites": 5,
       "cite_correct": true,
       "answer_len": 800
@@ -383,10 +375,10 @@
     },
     {
       "id": "q20a",
-      "gold": "20",
-      "grounded_gold": 0.0556,
+      "gold": "19",
+      "grounded_gold": 0.1296,
       "n_cites": 5,
-      "cite_correct": false,
+      "cite_correct": true,
       "answer_len": 854
     },
     {
@@ -561,8 +553,8 @@
     },
     {
       "id": "q10b",
-      "gold": "10",
-      "grounded_gold": 0.0,
+      "gold": "14",
+      "grounded_gold": 0.0392,
       "n_cites": 0,
       "cite_correct": null,
       "answer_len": 959
@@ -577,7 +569,7 @@
     },
     {
       "id": "q25a",
-      "gold": "25",
+      "gold": "10",
       "grounded_gold": 0.0,
       "n_cites": 1,
       "cite_correct": false,
@@ -598,14 +590,6 @@
       "n_cites": 3,
       "cite_correct": false,
       "answer_len": 890
-    },
-    {
-      "id": "q22b",
-      "gold": "22",
-      "grounded_gold": 0.0,
-      "n_cites": 0,
-      "cite_correct": null,
-      "answer_len": 935
     },
     {
       "id": "q03a",
@@ -697,7 +681,7 @@
     },
     {
       "id": "q25b",
-      "gold": "25",
+      "gold": "16",
       "grounded_gold": 0.0,
       "n_cites": 0,
       "cite_correct": null,
@@ -849,7 +833,7 @@
     },
     {
       "id": "q20a",
-      "gold": "20",
+      "gold": "19",
       "grounded_gold": 0.0,
       "n_cites": 0,
       "cite_correct": null,

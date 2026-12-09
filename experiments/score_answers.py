@@ -60,8 +60,16 @@ def load_gold_blobs() -> dict[str, str]:
     return {src: "\n".join(parts) for src, parts in blobs.items()}
 
 
-def gold_text(blobs: dict[str, str], prefix: str) -> str:
-    return "\n".join(text for src, text in blobs.items() if src.startswith(prefix))
+def gold_text(blobs: dict[str, str], gold) -> str:
+    """金标章节的原文；gold 可以是单章节号或列表。"""
+    prefixes = gold if isinstance(gold, (list, tuple)) else [gold]
+    return "\n".join(text for src, text in blobs.items()
+                     if any(src.startswith(str(p)) for p in prefixes))
+
+
+def cite_in_gold(cite: str, gold) -> bool:
+    prefixes = gold if isinstance(gold, (list, tuple)) else [gold]
+    return any(cite.startswith(str(p)) for p in prefixes)
 
 
 def groundedness_against(answer: str, reference: str) -> float:
@@ -97,7 +105,7 @@ def main():
             cites = cited_sources(r["answer"])
             cite_ok = None
             if cites:
-                cite_ok = any(c.startswith(g) for c in cites)
+                cite_ok = any(cite_in_gold(c, g) for c in cites)
             out.append({
                 "id": gid,
                 "gold": g,

@@ -11,13 +11,19 @@ experiments/
 ├── run_retrieval_eval.py     检索评测 + 消融 + 参数扫描
 ├── run_generation_eval.py    生成质量（有依据率 / 引用率 / 拒答率 / TTFT）
 ├── score_answers.py          离线复评：换成金标参照 + RAG vs 纯 LLM 对照
+├── judge_answers.py          LLM-as-judge 正确性评分（correctness/completeness/hallucination）
+├── audit_labels.py           金标标注自检（找 gold_source 标错的题）
+├── fix_labels.py             修正已确认标错的金标
+├── make_manual_sample.py     导出分层抽样，供人工独立评分
 └── data/
     ├── retrieval_eval.json          检索全部指标 + 逐题明细
     ├── generation_eval.json         生成结果 + 完整回答原文
     ├── generation_eval_before.json  提示词修复前的对照快照
     ├── answer_scoring.json          金标依据率 + 引用准确率 + 配对比较
-    ├── eval_run.log                 检索运行日志
-    └── generation_run.log           生成运行日志
+    ├── judge_scores.json            LLM 评委三维打分 + 配对比较
+    ├── label_audit.json             标注自检结果
+    ├── manual_sample.txt            人工评分抽样（10 条）
+    └── *.log                        运行日志
 ```
 
 ## 跑法
@@ -33,6 +39,12 @@ experiments/
 
 # 3) 离线复评（不调 LLM，秒级）：金标依据率 + 引用准确率 + RAG vs 纯 LLM
 .\backend\.venv\Scripts\python.exe experiments\score_answers.py
+
+# 4) 正确性评分（LLM-as-judge，126 次请求，约 3 分钟）
+.\backend\.venv\Scripts\python.exe experiments\judge_answers.py
+
+# 5) 标注自检：先跑这个，再看其它结果
+.\backend\.venv\Scripts\python.exe experiments\audit_labels.py
 ```
 
 首次运行会把 BGE 模型加载进内存（约 15 秒；已缓存则完全离线，不联网）。
@@ -72,15 +84,18 @@ cd backend
 
 ## 已知局限
 
-见 [REPORT.md §6](REPORT.md)。最要紧的两条：
+见 [REPORT.md §6](REPORT.md) 与 [§12.5](REPORT.md)。最要紧的四条：
 
 1. 金标是**讲义级**而非 chunk 级，会高估召回；
 2. 题目由作者自拟，存在"按资料写题"的倾向，真实学生提问的
-   口语化/错别字/跨章节综合提问未覆盖。
+   口语化/错别字/跨章节综合提问未覆盖；
+3. **金标用单章节标注**，而答案常跨章节 → 评委容易把正确内容判成编造，
+   故 hallucination 的绝对值只能当**上界**读（详见 §12.5）；
+4. 知识库由 PPT 幻灯片正文构成、内容碎片化，是标注错误的主要来源。
 
 ## 还没做的
 
-- **答案正确性的人工评分**：现有指标只能衡量"贴不贴资料"和"拒没拒答"，
-  不能判断"答得对不对"。这是论文里最该补的一项。
-- **RAG vs 纯 LLM 的公平对比**：需要有对双方都成立的指标
-  （如"金标讲义关键术语覆盖率"），见 REPORT §9.5。
+- **多章节金标**：把 `gold_source` 改成列表（代码已支持 `["19","20"]`），
+  可显著减少"跨章节正确却被判编造"的误判。
+- **用完整教材原文作评委参照**：现在给评委的是碎片化 PPT 文本，
+  换成教材全文能让 hallucination 判定可靠得多。

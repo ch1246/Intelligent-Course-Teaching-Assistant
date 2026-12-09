@@ -1,0 +1,1051 @@
+{
+  "rag": {
+    "n": 64,
+    "grounded_gold_mean": 0.2764,
+    "grounded_gold_median": 0.28,
+    "cited_count": 56,
+    "cite_precision": 0.9464,
+    "cite_attempt_rate": 0.875
+  },
+  "pure_llm": {
+    "n": 64,
+    "grounded_gold_mean": 0.0414,
+    "grounded_gold_median": 0.037,
+    "cited_count": 6,
+    "cite_precision": 0.0,
+    "cite_attempt_rate": 0.0938
+  },
+  "paired": {
+    "wins": 59,
+    "losses": 2,
+    "ties": 3
+  },
+  "rag_rows": [
+    {
+      "id": "q05b",
+      "gold": "05",
+      "grounded_gold": 0.4091,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 1005
+    },
+    {
+      "id": "q24a",
+      "gold": "24",
+      "grounded_gold": 0.2097,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 983
+    },
+    {
+      "id": "q07a",
+      "gold": "07",
+      "grounded_gold": 0.2154,
+      "n_cites": 4,
+      "cite_correct": true,
+      "answer_len": 880
+    },
+    {
+      "id": "q20b",
+      "gold": "20",
+      "grounded_gold": 0.2787,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 918
+    },
+    {
+      "id": "q18b",
+      "gold": "18",
+      "grounded_gold": 0.2812,
+      "n_cites": 6,
+      "cite_correct": true,
+      "answer_len": 931
+    },
+    {
+      "id": "q15a",
+      "gold": "15",
+      "grounded_gold": 0.6491,
+      "n_cites": 9,
+      "cite_correct": true,
+      "answer_len": 872
+    },
+    {
+      "id": "q04a",
+      "gold": "04",
+      "grounded_gold": 0.129,
+      "n_cites": 8,
+      "cite_correct": true,
+      "answer_len": 892
+    },
+    {
+      "id": "q02d",
+      "gold": "02",
+      "grounded_gold": 0.2679,
+      "n_cites": 3,
+      "cite_correct": true,
+      "answer_len": 941
+    },
+    {
+      "id": "q01b",
+      "gold": "01",
+      "grounded_gold": 0.1471,
+      "n_cites": 2,
+      "cite_correct": true,
+      "answer_len": 1016
+    },
+    {
+      "id": "q10a",
+      "gold": "10",
+      "grounded_gold": 0.5676,
+      "n_cites": 1,
+      "cite_correct": true,
+      "answer_len": 968
+    },
+    {
+      "id": "q11c",
+      "gold": "11",
+      "grounded_gold": 0.283,
+      "n_cites": 2,
+      "cite_correct": true,
+      "answer_len": 849
+    },
+    {
+      "id": "q13a",
+      "gold": "13",
+      "grounded_gold": 0.2281,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 1006
+    },
+    {
+      "id": "q07b",
+      "gold": "07",
+      "grounded_gold": 0.2537,
+      "n_cites": 2,
+      "cite_correct": true,
+      "answer_len": 870
+    },
+    {
+      "id": "q08b",
+      "gold": "08",
+      "grounded_gold": 0.2931,
+      "n_cites": 3,
+      "cite_correct": true,
+      "answer_len": 923
+    },
+    {
+      "id": "q24b",
+      "gold": "24",
+      "grounded_gold": 0.2576,
+      "n_cites": 6,
+      "cite_correct": true,
+      "answer_len": 933
+    },
+    {
+      "id": "q05c",
+      "gold": "05",
+      "grounded_gold": 0.2069,
+      "n_cites": 3,
+      "cite_correct": true,
+      "answer_len": 831
+    },
+    {
+      "id": "q22a",
+      "gold": "22",
+      "grounded_gold": 0.2037,
+      "n_cites": 3,
+      "cite_correct": true,
+      "answer_len": 895
+    },
+    {
+      "id": "q19a",
+      "gold": "19",
+      "grounded_gold": 0.2222,
+      "n_cites": 4,
+      "cite_correct": true,
+      "answer_len": 920
+    },
+    {
+      "id": "q04b",
+      "gold": "04",
+      "grounded_gold": 0.0192,
+      "n_cites": 6,
+      "cite_correct": false,
+      "answer_len": 887
+    },
+    {
+      "id": "q03a",
+      "gold": "03",
+      "grounded_gold": 0.0833,
+      "n_cites": 3,
+      "cite_correct": true,
+      "answer_len": 1097
+    },
+    {
+      "id": "q11d",
+      "gold": "11",
+      "grounded_gold": 0.2979,
+      "n_cites": 4,
+      "cite_correct": true,
+      "answer_len": 704
+    },
+    {
+      "id": "q13b",
+      "gold": "13",
+      "grounded_gold": 0.3654,
+      "n_cites": 4,
+      "cite_correct": true,
+      "answer_len": 862
+    },
+    {
+      "id": "q15b",
+      "gold": "15",
+      "grounded_gold": 0.2459,
+      "n_cites": 3,
+      "cite_correct": true,
+      "answer_len": 875
+    },
+    {
+      "id": "q10b",
+      "gold": "10",
+      "grounded_gold": 0.0,
+      "n_cites": 2,
+      "cite_correct": false,
+      "answer_len": 956
+    },
+    {
+      "id": "q25a",
+      "gold": "25",
+      "grounded_gold": 0.0263,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 549
+    },
+    {
+      "id": "q08c",
+      "gold": "08",
+      "grounded_gold": 0.3214,
+      "n_cites": 4,
+      "cite_correct": true,
+      "answer_len": 898
+    },
+    {
+      "id": "q07c",
+      "gold": "07",
+      "grounded_gold": 0.4821,
+      "n_cites": 3,
+      "cite_correct": true,
+      "answer_len": 903
+    },
+    {
+      "id": "q06a",
+      "gold": "06",
+      "grounded_gold": 0.3214,
+      "n_cites": 8,
+      "cite_correct": true,
+      "answer_len": 882
+    },
+    {
+      "id": "q04c",
+      "gold": "04",
+      "grounded_gold": 0.34,
+      "n_cites": 2,
+      "cite_correct": true,
+      "answer_len": 945
+    },
+    {
+      "id": "q03b",
+      "gold": "03",
+      "grounded_gold": 0.3676,
+      "n_cites": 3,
+      "cite_correct": true,
+      "answer_len": 937
+    },
+    {
+      "id": "q19b",
+      "gold": "19",
+      "grounded_gold": 0.0213,
+      "n_cites": 3,
+      "cite_correct": true,
+      "answer_len": 959
+    },
+    {
+      "id": "q22b",
+      "gold": "22",
+      "grounded_gold": 0.0,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 980
+    },
+    {
+      "id": "q01a",
+      "gold": "01",
+      "grounded_gold": 0.2381,
+      "n_cites": 2,
+      "cite_correct": true,
+      "answer_len": 940
+    },
+    {
+      "id": "q16a",
+      "gold": "16",
+      "grounded_gold": 0.4151,
+      "n_cites": 6,
+      "cite_correct": true,
+      "answer_len": 963
+    },
+    {
+      "id": "q02a",
+      "gold": "02",
+      "grounded_gold": 0.2368,
+      "n_cites": 2,
+      "cite_correct": true,
+      "answer_len": 866
+    },
+    {
+      "id": "q13c",
+      "gold": "13",
+      "grounded_gold": 0.3889,
+      "n_cites": 4,
+      "cite_correct": true,
+      "answer_len": 915
+    },
+    {
+      "id": "q10c",
+      "gold": "10",
+      "grounded_gold": 0.2857,
+      "n_cites": 5,
+      "cite_correct": true,
+      "answer_len": 998
+    },
+    {
+      "id": "q12a",
+      "gold": "12",
+      "grounded_gold": 0.54,
+      "n_cites": 2,
+      "cite_correct": true,
+      "answer_len": 901
+    },
+    {
+      "id": "q09a",
+      "gold": "09",
+      "grounded_gold": 0.4462,
+      "n_cites": 5,
+      "cite_correct": true,
+      "answer_len": 892
+    },
+    {
+      "id": "q07d",
+      "gold": "07",
+      "grounded_gold": 0.4483,
+      "n_cites": 4,
+      "cite_correct": true,
+      "answer_len": 908
+    },
+    {
+      "id": "q25b",
+      "gold": "25",
+      "grounded_gold": 0.1042,
+      "n_cites": 5,
+      "cite_correct": true,
+      "answer_len": 800
+    },
+    {
+      "id": "q23a",
+      "gold": "23",
+      "grounded_gold": 0.5,
+      "n_cites": 9,
+      "cite_correct": true,
+      "answer_len": 893
+    },
+    {
+      "id": "q06b",
+      "gold": "06",
+      "grounded_gold": 0.3214,
+      "n_cites": 4,
+      "cite_correct": true,
+      "answer_len": 979
+    },
+    {
+      "id": "q05a",
+      "gold": "05",
+      "grounded_gold": 0.3265,
+      "n_cites": 3,
+      "cite_correct": true,
+      "answer_len": 907
+    },
+    {
+      "id": "q16b",
+      "gold": "16",
+      "grounded_gold": 0.3333,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 933
+    },
+    {
+      "id": "q20a",
+      "gold": "20",
+      "grounded_gold": 0.0556,
+      "n_cites": 5,
+      "cite_correct": false,
+      "answer_len": 854
+    },
+    {
+      "id": "q03c",
+      "gold": "03",
+      "grounded_gold": 0.2167,
+      "n_cites": 6,
+      "cite_correct": true,
+      "answer_len": 869
+    },
+    {
+      "id": "q02b",
+      "gold": "02",
+      "grounded_gold": 0.1837,
+      "n_cites": 4,
+      "cite_correct": true,
+      "answer_len": 858
+    },
+    {
+      "id": "q12b",
+      "gold": "12",
+      "grounded_gold": 0.413,
+      "n_cites": 6,
+      "cite_correct": true,
+      "answer_len": 966
+    },
+    {
+      "id": "q01c",
+      "gold": "01",
+      "grounded_gold": 0.2895,
+      "n_cites": 3,
+      "cite_correct": true,
+      "answer_len": 946
+    },
+    {
+      "id": "q14a",
+      "gold": "14",
+      "grounded_gold": 0.3774,
+      "n_cites": 4,
+      "cite_correct": true,
+      "answer_len": 887
+    },
+    {
+      "id": "q11a",
+      "gold": "11",
+      "grounded_gold": 0.1481,
+      "n_cites": 2,
+      "cite_correct": true,
+      "answer_len": 843
+    },
+    {
+      "id": "q07e",
+      "gold": "07",
+      "grounded_gold": 0.2931,
+      "n_cites": 5,
+      "cite_correct": true,
+      "answer_len": 885
+    },
+    {
+      "id": "q09b",
+      "gold": "09",
+      "grounded_gold": 0.434,
+      "n_cites": 1,
+      "cite_correct": true,
+      "answer_len": 887
+    },
+    {
+      "id": "q06c",
+      "gold": "06",
+      "grounded_gold": 0.3,
+      "n_cites": 6,
+      "cite_correct": true,
+      "answer_len": 915
+    },
+    {
+      "id": "q23b",
+      "gold": "23",
+      "grounded_gold": 0.1636,
+      "n_cites": 4,
+      "cite_correct": true,
+      "answer_len": 914
+    },
+    {
+      "id": "q03d",
+      "gold": "03",
+      "grounded_gold": 0.25,
+      "n_cites": 4,
+      "cite_correct": true,
+      "answer_len": 909
+    },
+    {
+      "id": "q02c",
+      "gold": "02",
+      "grounded_gold": 0.225,
+      "n_cites": 1,
+      "cite_correct": true,
+      "answer_len": 960
+    },
+    {
+      "id": "q18a",
+      "gold": "18",
+      "grounded_gold": 0.3103,
+      "n_cites": 5,
+      "cite_correct": true,
+      "answer_len": 930
+    },
+    {
+      "id": "q14b",
+      "gold": "14",
+      "grounded_gold": 0.4694,
+      "n_cites": 3,
+      "cite_correct": true,
+      "answer_len": 956
+    },
+    {
+      "id": "q12c",
+      "gold": "12",
+      "grounded_gold": 0.2128,
+      "n_cites": 5,
+      "cite_correct": true,
+      "answer_len": 854
+    },
+    {
+      "id": "q11b",
+      "gold": "11",
+      "grounded_gold": 0.1064,
+      "n_cites": 2,
+      "cite_correct": true,
+      "answer_len": 858
+    },
+    {
+      "id": "q09c",
+      "gold": "09",
+      "grounded_gold": 0.4179,
+      "n_cites": 4,
+      "cite_correct": true,
+      "answer_len": 884
+    },
+    {
+      "id": "q08a",
+      "gold": "08",
+      "grounded_gold": 0.2459,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 857
+    }
+  ],
+  "pure_rows": [
+    {
+      "id": "q11c",
+      "gold": "11",
+      "grounded_gold": 0.0571,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 942
+    },
+    {
+      "id": "q02a",
+      "gold": "02",
+      "grounded_gold": 0.0513,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 913
+    },
+    {
+      "id": "q13a",
+      "gold": "13",
+      "grounded_gold": 0.0377,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 937
+    },
+    {
+      "id": "q10b",
+      "gold": "10",
+      "grounded_gold": 0.0,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 959
+    },
+    {
+      "id": "q07c",
+      "gold": "07",
+      "grounded_gold": 0.0667,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 906
+    },
+    {
+      "id": "q25a",
+      "gold": "25",
+      "grounded_gold": 0.0,
+      "n_cites": 1,
+      "cite_correct": false,
+      "answer_len": 876
+    },
+    {
+      "id": "q06a",
+      "gold": "06",
+      "grounded_gold": 0.0,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 927
+    },
+    {
+      "id": "q08c",
+      "gold": "08",
+      "grounded_gold": 0.0189,
+      "n_cites": 3,
+      "cite_correct": false,
+      "answer_len": 890
+    },
+    {
+      "id": "q22b",
+      "gold": "22",
+      "grounded_gold": 0.0,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 935
+    },
+    {
+      "id": "q03a",
+      "gold": "03",
+      "grounded_gold": 0.1111,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 1068
+    },
+    {
+      "id": "q04b",
+      "gold": "04",
+      "grounded_gold": 0.0656,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 925
+    },
+    {
+      "id": "q19a",
+      "gold": "19",
+      "grounded_gold": 0.0204,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 842
+    },
+    {
+      "id": "q01b",
+      "gold": "01",
+      "grounded_gold": 0.1111,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 1045
+    },
+    {
+      "id": "q15b",
+      "gold": "15",
+      "grounded_gold": 0.0,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 902
+    },
+    {
+      "id": "q13b",
+      "gold": "13",
+      "grounded_gold": 0.0192,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 901
+    },
+    {
+      "id": "q11d",
+      "gold": "11",
+      "grounded_gold": 0.0492,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 935
+    },
+    {
+      "id": "q10c",
+      "gold": "10",
+      "grounded_gold": 0.0204,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 996
+    },
+    {
+      "id": "q09a",
+      "gold": "09",
+      "grounded_gold": 0.0667,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 906
+    },
+    {
+      "id": "q07d",
+      "gold": "07",
+      "grounded_gold": 0.0,
+      "n_cites": 2,
+      "cite_correct": false,
+      "answer_len": 911
+    },
+    {
+      "id": "q22a",
+      "gold": "22",
+      "grounded_gold": 0.0,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 903
+    },
+    {
+      "id": "q25b",
+      "gold": "25",
+      "grounded_gold": 0.0,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 984
+    },
+    {
+      "id": "q06b",
+      "gold": "06",
+      "grounded_gold": 0.05,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 991
+    },
+    {
+      "id": "q23a",
+      "gold": "23",
+      "grounded_gold": 0.0,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 908
+    },
+    {
+      "id": "q04c",
+      "gold": "04",
+      "grounded_gold": 0.0,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 1006
+    },
+    {
+      "id": "q19b",
+      "gold": "19",
+      "grounded_gold": 0.0175,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 877
+    },
+    {
+      "id": "q16a",
+      "gold": "16",
+      "grounded_gold": 0.1636,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 886
+    },
+    {
+      "id": "q03b",
+      "gold": "03",
+      "grounded_gold": 0.1786,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 897
+    },
+    {
+      "id": "q01c",
+      "gold": "01",
+      "grounded_gold": 0.0,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 940
+    },
+    {
+      "id": "q13c",
+      "gold": "13",
+      "grounded_gold": 0.0,
+      "n_cites": 2,
+      "cite_correct": false,
+      "answer_len": 932
+    },
+    {
+      "id": "q01a",
+      "gold": "01",
+      "grounded_gold": 0.0,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 1005
+    },
+    {
+      "id": "q18b",
+      "gold": "18",
+      "grounded_gold": 0.0,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 908
+    },
+    {
+      "id": "q12a",
+      "gold": "12",
+      "grounded_gold": 0.037,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 876
+    },
+    {
+      "id": "q11a",
+      "gold": "11",
+      "grounded_gold": 0.0417,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 957
+    },
+    {
+      "id": "q09b",
+      "gold": "09",
+      "grounded_gold": 0.12,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 966
+    },
+    {
+      "id": "q15a",
+      "gold": "15",
+      "grounded_gold": 0.0,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 931
+    },
+    {
+      "id": "q06c",
+      "gold": "06",
+      "grounded_gold": 0.0,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 889
+    },
+    {
+      "id": "q07e",
+      "gold": "07",
+      "grounded_gold": 0.0488,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 969
+    },
+    {
+      "id": "q05a",
+      "gold": "05",
+      "grounded_gold": 0.037,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 993
+    },
+    {
+      "id": "q23b",
+      "gold": "23",
+      "grounded_gold": 0.0,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 975
+    },
+    {
+      "id": "q20a",
+      "gold": "20",
+      "grounded_gold": 0.0,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 951
+    },
+    {
+      "id": "q03c",
+      "gold": "03",
+      "grounded_gold": 0.1429,
+      "n_cites": 1,
+      "cite_correct": false,
+      "answer_len": 1030
+    },
+    {
+      "id": "q16b",
+      "gold": "16",
+      "grounded_gold": 0.0217,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 940
+    },
+    {
+      "id": "q12b",
+      "gold": "12",
+      "grounded_gold": 0.0435,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 851
+    },
+    {
+      "id": "q14a",
+      "gold": "14",
+      "grounded_gold": 0.0741,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 1026
+    },
+    {
+      "id": "q11b",
+      "gold": "11",
+      "grounded_gold": 0.0,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 848
+    },
+    {
+      "id": "q08a",
+      "gold": "08",
+      "grounded_gold": 0.0678,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 933
+    },
+    {
+      "id": "q09c",
+      "gold": "09",
+      "grounded_gold": 0.0492,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 889
+    },
+    {
+      "id": "q07a",
+      "gold": "07",
+      "grounded_gold": 0.0545,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 909
+    },
+    {
+      "id": "q24a",
+      "gold": "24",
+      "grounded_gold": 0.0,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 915
+    },
+    {
+      "id": "q05b",
+      "gold": "05",
+      "grounded_gold": 0.125,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 922
+    },
+    {
+      "id": "q03d",
+      "gold": "03",
+      "grounded_gold": 0.05,
+      "n_cites": 2,
+      "cite_correct": false,
+      "answer_len": 993
+    },
+    {
+      "id": "q20b",
+      "gold": "20",
+      "grounded_gold": 0.0851,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 930
+    },
+    {
+      "id": "q02b",
+      "gold": "02",
+      "grounded_gold": 0.0625,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 884
+    },
+    {
+      "id": "q18a",
+      "gold": "18",
+      "grounded_gold": 0.0312,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 909
+    },
+    {
+      "id": "q02c",
+      "gold": "02",
+      "grounded_gold": 0.0208,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 912
+    },
+    {
+      "id": "q14b",
+      "gold": "14",
+      "grounded_gold": 0.0185,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 927
+    },
+    {
+      "id": "q12c",
+      "gold": "12",
+      "grounded_gold": 0.0213,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 792
+    },
+    {
+      "id": "q08b",
+      "gold": "08",
+      "grounded_gold": 0.0882,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 991
+    },
+    {
+      "id": "q10a",
+      "gold": "10",
+      "grounded_gold": 0.0,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 933
+    },
+    {
+      "id": "q07b",
+      "gold": "07",
+      "grounded_gold": 0.0513,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 818
+    },
+    {
+      "id": "q24b",
+      "gold": "24",
+      "grounded_gold": 0.0889,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 952
+    },
+    {
+      "id": "q05c",
+      "gold": "05",
+      "grounded_gold": 0.0426,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 890
+    },
+    {
+      "id": "q04a",
+      "gold": "04",
+      "grounded_gold": 0.0741,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 912
+    },
+    {
+      "id": "q02d",
+      "gold": "02",
+      "grounded_gold": 0.0488,
+      "n_cites": 0,
+      "cite_correct": null,
+      "answer_len": 916
+    }
+  ]
+}

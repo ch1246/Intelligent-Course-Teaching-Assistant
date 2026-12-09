@@ -153,9 +153,15 @@ def retrieve(question: str, cfg: Cfg) -> list[dict]:
 
 
 # ── 指标 ────────────────────────────────────────────────
-def gold_matches(source: str, gold: str) -> bool:
-    """来源文件名是否属于金标章节。"""
-    return bool(source) and str(source).strip().startswith(str(gold).strip())
+def gold_matches(source: str, gold) -> bool:
+    """来源文件名是否属于金标章节。
+
+    ``gold`` 可以是单个章节号（"19"）或章节列表（["19","20"]）——
+    有些题的内容跨两讲，用列表标注比硬选一个更诚实。
+    """
+    prefixes = gold if isinstance(gold, (list, tuple)) else [gold]
+    src = str(source or "").strip()
+    return bool(src) and any(src.startswith(str(p).strip()) for p in prefixes)
 
 
 def evaluate(items: list[dict], cfg: Cfg) -> dict:
