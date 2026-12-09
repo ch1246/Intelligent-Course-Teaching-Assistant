@@ -89,24 +89,48 @@ class Command(BaseCommand):
         core = {
             'admin': {'email': 'admin@teek.com', 'password': 'admin123', 'role': User.Role.ADMIN, 'dept': '信息中心', 'sex': '男', 'age': 30, 'is_approved': True},
             'teacher': {'email': 'teacher@teek.com', 'password': 'teacher123', 'role': User.Role.TEACHER, 'dept': '教务处', 'sex': '男', 'age': 40, 'is_approved': True},
-            'student': {'email': 'student@teek.com', 'password': 'student123', 'role': User.Role.STUDENT, 'student_id': '2023001', 'dept': '人工智能学院', 'sex': '女', 'age': 20, 'is_approved': True},
+            # 注意：演示账号的学号必须与下方 students 列表里的不重复
+            # （accounts_user.student_id 有唯一索引，撞了会直接 IntegrityError）
+            'student': {'email': 'student@teek.com', 'password': 'student123', 'role': User.Role.STUDENT, 'student_id': '2023000', 'dept': '人工智能学院', 'sex': '女', 'age': 20, 'is_approved': True},
         }
         for uname, udata in core.items():
             u, created_flag = User.objects.get_or_create(username=uname, defaults=udata)
             if created_flag:
                 u.set_password(udata['password'])
                 u.save()
+            else:
+                # 修复历史数据：README 承诺这三个账号能直接登录，但早期版本建出来的
+                # 记录可能停留在 is_approved=False（登录会拦住未审核学生）或学号为空。
+                # 这里只校正「文档承诺」的几个字段，不动密码，避免覆盖用户改过的口令。
+                repaired = False
+                for f in ('email', 'role', 'dept', 'sex', 'age', 'is_approved'):
+                    if f in udata and getattr(u, f) != udata[f]:
+                        setattr(u, f, udata[f])
+                        repaired = True
+                if 'student_id' in udata and udata['student_id'] and not u.student_id:
+                    u.student_id = udata['student_id']
+                    repaired = True
+                if repaired:
+                    try:
+                        u.save()
+                        self.stdout.write(f'  [REPAIR] {uname}: 校正为文档承诺的账号状态')
+                    except Exception as exc:  # noqa: BLE001 - 学号撞唯一索引等情况，不能让整个 seed 挂掉
+                        self.stdout.write(f'  [WARN] {uname}: 修复失败，跳过（{exc}）')
             created.append(u)
 
-        # Teachers
+        # Teachers（种子数据不是自助注册，建出来就应当是已审核的）
         for td in teachers:
             u, created_flag = User.objects.get_or_create(username=td['username'], defaults={
                 'email': td['email'], 'role': td['role'], 'signature': td['signature'],
                 'dept': td['dept'], 'sex': td['sex'], 'age': td['age'],
+                'is_approved': True,
             })
             if created_flag:
                 u.set_password('123456')
                 u.save()
+            elif not u.is_approved:
+                u.is_approved = True
+                u.save(update_fields=['is_approved'])
             created.append(u)
 
         # Students
@@ -119,6 +143,22 @@ class Command(BaseCommand):
             if created_flag:
                 u.set_password('123456')
                 u.save()
+            else:
+                # 修复历史数据：未审核的学生登不进系统（登录会拦），学号为空也搜不到
+                repaired = False
+                if not u.is_approved:
+                    u.is_approved = True
+                    repaired = True
+                want_sid = sd.get('student_id', '')
+                if want_sid and not u.student_id:
+                    u.student_id = want_sid
+                    repaired = True
+                if repaired:
+                    try:
+                        u.save()
+                        self.stdout.write(f'  [REPAIR] {sd["username"]}: 校正审核状态/学号')
+                    except Exception as exc:  # noqa: BLE001
+                        self.stdout.write(f'  [WARN] {sd["username"]}: 修复失败，跳过（{exc}）')
             created.append(u)
 
         self.stdout.write(f'  [OK] Users: {User.objects.count()} (admin: admin/admin123, teacher: teacher/teacher123, student: student/student123)')
@@ -215,30 +255,69 @@ class Command(BaseCommand):
 
     def _seed_enrollments(self, users, courses):
         students = [u for u in users if u.role == User.Role.STUDENT]
-        if Enrollment.objects.exists():
-            self.stdout.write(f'  [SKIP]  Enrollments: {Enrollment.objects.count()} (skipped)')
+        if not students or not courses:
             return
 
         count = 0
-        for student in students:
-            enrolled = random.sample(courses, k=random.randint(2, 5))
-            for course in enrolled:
-                status = random.choices(
-                    ['approved', 'approved', 'approved', 'pending', 'rejected'],
-                    weights=[60, 60, 60, 25, 10]
-                )[0]
-                days_ago = random.randint(1, 90)
-                enrollment = Enrollment.objects.create(
-                    student=student, course=course, status=status,
-                    enrolled_at=timezone.now() - timedelta(days=days_ago),
+        if Enrollment.objects.exists():
+            self.stdout.write(f'  [SKIP]  Enrollments: {Enrollment.objects.count()} (已存在，只做补齐)')
+        else:
+            for student in students:
+                enrolled = random.sample(courses, k=min(len(courses), random.randint(2, 5)))
+                for course in enrolled:
+                    status = random.choices(
+                        ['approved', 'approved', 'approved', 'pending', 'rejected'],
+                        weights=[60, 60, 60, 25, 10]
+                    )[0]
+                    days_ago = random.randint(1, 90)
+                    enrollment = Enrollment.objects.create(
+                        student=student, course=course, status=status,
+                        enrolled_at=timezone.now() - timedelta(days=days_ago),
+                    )
+                    if status != 'pending':
+                        enrollment.reviewed_at = enrollment.enrolled_at + timedelta(hours=random.randint(1, 48))
+                        if status == 'rejected':
+                            enrollment.review_comment = random.choice(['名额已满', '请先完成先修课程', '不符合课程要求'])
+                        enrollment.save()
+                    count += 1
+
+        # ── 兜底补齐：保证「每门课都有学生」 ──────────────────
+        # 上面的随机分配可能让某些课程一个学生都没有 —— 那样学生点进课程看板、
+        # 对话统计、学习时长会全部 403，演示流程直接断掉（实测踩到过）。
+        # 注意要遍历**库里全部课程**：courses_data 只列了 8 门，而「机器学习」等
+        # 课程是别的脚本（seed_course_content / upload_slides）建的，不在这个清单里。
+        backfilled = 0
+        for course in Course.objects.all():
+            if Enrollment.objects.filter(course=course, status='approved').exists():
+                continue
+            for student in students[:3]:
+                Enrollment.objects.get_or_create(
+                    student=student, course=course,
+                    defaults={'status': 'approved', 'reviewed_at': timezone.now()},
                 )
-                if status != 'pending':
-                    enrollment.reviewed_at = enrollment.enrolled_at + timedelta(hours=random.randint(1, 48))
-                    if status == 'rejected':
-                        enrollment.review_comment = random.choice(['名额已满', '请先完成先修课程', '不符合课程要求'])
-                    enrollment.save()
-                count += 1
-        self.stdout.write(f'  [OK] Enrollments: {count}')
+                backfilled += 1
+        if backfilled:
+            self.stdout.write(f'  [REPAIR] 为 {backfilled} 条课程补上已审核的选课记录（原本无学生，页面会 403）')
+            count += backfilled
+
+        # ── 保证演示账号至少选了一门「有知识库」的课 ──────────────
+        demo = User.objects.filter(username='student').first()
+        if demo:
+            kb_courses = [
+                c for c in Course.objects.all()
+                if VectorCollection.objects.filter(course=c, vector_count__gt=0).exists()
+            ]
+            if not kb_courses:
+                kb_courses = list(Course.objects.all())
+            has_ok = Enrollment.objects.filter(student=demo, status='approved').exists()
+            if not has_ok and kb_courses:
+                Enrollment.objects.get_or_create(
+                    student=demo, course=kb_courses[0],
+                    defaults={'status': 'approved', 'reviewed_at': timezone.now()},
+                )
+                self.stdout.write(f'  [REPAIR] 演示账号 student 补上选课：{kb_courses[0].name}')
+
+        self.stdout.write(f'  [OK] Enrollments: {Enrollment.objects.count()}')
 
     # ── Chat sessions + messages ───────────────────────
 

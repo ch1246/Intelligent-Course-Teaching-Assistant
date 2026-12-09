@@ -4,7 +4,10 @@ LangChain Embeddings 封装
 """
 from __future__ import annotations
 
+import logging
 from typing import TYPE_CHECKING
+
+logger = logging.getLogger(__name__)
 
 if TYPE_CHECKING:  # 仅类型标注用
     from sentence_transformers import SentenceTransformer
@@ -30,12 +33,24 @@ _shared_model_name = None
 
 
 def get_sentence_transformer(model_name: str = DEFAULT_MODEL_NAME):
-    """返回全局共享的 SentenceTransformer 实例（按模型名单例化）。"""
+    """返回全局共享的 SentenceTransformer 实例（按模型名单例化）。
+
+    加载策略：先正常加载（首次部署需要联网下载模型）；如果失败——典型情况是
+    内网/离线环境，或者 HF 连不上——再退回 ``local_files_only=True``，
+    只从本地缓存加载。这样**已缓存过模型的环境断网也能启动**，
+    而全新环境仍有下载机会，不会把两种情况都堵死。
+    """
     global _shared_model, _shared_model_name
     if _shared_model is None or _shared_model_name != model_name:
         from sentence_transformers import SentenceTransformer
 
-        _shared_model = SentenceTransformer(model_name)
+        try:
+            _shared_model = SentenceTransformer(model_name)
+        except Exception as exc:  # noqa: BLE001 - 联网类失败统一降级
+            logger.warning(
+                "加载嵌入模型 %s 失败（%s），改用本地缓存重试", model_name, exc
+            )
+            _shared_model = SentenceTransformer(model_name, local_files_only=True)
         _shared_model_name = model_name
     return _shared_model
 
