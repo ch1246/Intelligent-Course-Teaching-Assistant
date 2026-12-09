@@ -5,6 +5,7 @@ LangChain Embeddings 封装
 from __future__ import annotations
 
 import logging
+from pathlib import Path
 from typing import TYPE_CHECKING
 
 logger = logging.getLogger(__name__)
@@ -32,25 +33,46 @@ _shared_model = None
 _shared_model_name = None
 
 
+def _model_is_cached(model_name: str) -> bool:
+    """判断 HF 缓存里是否已经有这个模型的完整快照。"""
+    try:
+        from huggingface_hub import constants
+
+        base = Path(constants.HF_HUB_CACHE) / ("models--" + model_name.replace("/", "--"))
+        snaps = base / "snapshots"
+        if not snaps.is_dir():
+            return False
+        return any((s / "config.json").exists() for s in snaps.iterdir())
+    except Exception:  # noqa: BLE001 - 判断不出来就当没缓存，走联网路径
+        return False
+
+
 def get_sentence_transformer(model_name: str = DEFAULT_MODEL_NAME):
     """返回全局共享的 SentenceTransformer 实例（按模型名单例化）。
 
-    加载策略：先正常加载（首次部署需要联网下载模型）；如果失败——典型情况是
-    内网/离线环境，或者 HF 连不上——再退回 ``local_files_only=True``，
-    只从本地缓存加载。这样**已缓存过模型的环境断网也能启动**，
-    而全新环境仍有下载机会，不会把两种情况都堵死。
+    加载策略——**先看本地缓存，再决定要不要联网**：
+
+    1. 缓存里已有完整快照 → 直接 ``local_files_only=True`` 加载，**完全不碰网络**。
+       这一条很关键：早期实现是「先联网、失败再退化」，而 HF 的联网校验在网络
+       不稳定时会带着指数退避重试很久 —— 实测一个评测脚本因此卡了 10 分钟、
+       只消耗 9 秒 CPU，纯粹在等超时。
+    2. 缓存没有 → 正常加载（首次部署需要下载）；失败再退回只用本地缓存。
     """
     global _shared_model, _shared_model_name
     if _shared_model is None or _shared_model_name != model_name:
         from sentence_transformers import SentenceTransformer
 
-        try:
-            _shared_model = SentenceTransformer(model_name)
-        except Exception as exc:  # noqa: BLE001 - 联网类失败统一降级
-            logger.warning(
-                "加载嵌入模型 %s 失败（%s），改用本地缓存重试", model_name, exc
-            )
+        if _model_is_cached(model_name):
+            logger.info("嵌入模型 %s 已在本地缓存，直接离线加载", model_name)
             _shared_model = SentenceTransformer(model_name, local_files_only=True)
+        else:
+            try:
+                _shared_model = SentenceTransformer(model_name)
+            except Exception as exc:  # noqa: BLE001 - 联网类失败统一降级
+                logger.warning(
+                    "加载嵌入模型 %s 失败（%s），改用本地缓存重试", model_name, exc
+                )
+                _shared_model = SentenceTransformer(model_name, local_files_only=True)
         _shared_model_name = model_name
     return _shared_model
 
