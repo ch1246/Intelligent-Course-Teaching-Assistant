@@ -10,10 +10,12 @@ experiments/
 ├── benchmark_qa.json         标注基准集（64 在库题 + 8 超纲题）
 ├── run_retrieval_eval.py     检索评测 + 消融 + 参数扫描
 ├── run_generation_eval.py    生成质量（有依据率 / 引用率 / 拒答率 / TTFT）
+├── score_answers.py          离线复评：换成金标参照 + RAG vs 纯 LLM 对照
 └── data/
     ├── retrieval_eval.json          检索全部指标 + 逐题明细
     ├── generation_eval.json         生成结果 + 完整回答原文
     ├── generation_eval_before.json  提示词修复前的对照快照
+    ├── answer_scoring.json          金标依据率 + 引用准确率 + 配对比较
     ├── eval_run.log                 检索运行日志
     └── generation_run.log           生成运行日志
 ```
@@ -28,6 +30,9 @@ experiments/
 
 # 2) 生成质量（会真实调用 LLM，136 次请求，约 3-5 分钟）
 .\backend\.venv\Scripts\python.exe experiments\run_generation_eval.py
+
+# 3) 离线复评（不调 LLM，秒级）：金标依据率 + 引用准确率 + RAG vs 纯 LLM
+.\backend\.venv\Scripts\python.exe experiments\score_answers.py
 ```
 
 首次运行会把 BGE 模型加载进内存（约 15 秒；已缓存则完全离线，不联网）。
