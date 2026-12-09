@@ -9,19 +9,36 @@ experiments/
 ├── REPORT.md                 论文用实验报告（方法 / 数据 / 结论 / 局限）
 ├── benchmark_qa.json         标注基准集（64 在库题 + 8 超纲题）
 ├── run_retrieval_eval.py     检索评测 + 消融 + 参数扫描
+├── run_generation_eval.py    生成质量（有依据率 / 引用率 / 拒答率 / TTFT）
 └── data/
-    ├── retrieval_eval.json   全部指标 + 逐题明细（可画图 / case study）
-    └── eval_run.log          运行日志
+    ├── retrieval_eval.json          检索全部指标 + 逐题明细
+    ├── generation_eval.json         生成结果 + 完整回答原文
+    ├── generation_eval_before.json  提示词修复前的对照快照
+    ├── eval_run.log                 检索运行日志
+    └── generation_run.log           生成运行日志
 ```
 
 ## 跑法
 
 ```powershell
 # 在仓库根目录执行
+
+# 1) 检索评测 + 消融 + 参数扫描（约 3 分钟，CPU）
 .\backend\.venv\Scripts\python.exe experiments\run_retrieval_eval.py
+
+# 2) 生成质量（会真实调用 LLM，136 次请求，约 3-5 分钟）
+.\backend\.venv\Scripts\python.exe experiments\run_generation_eval.py
 ```
 
-约 3 分钟（CPU）。首次运行会把 BGE 模型加载进内存（约 15 秒）。
+首次运行会把 BGE 模型加载进内存（约 15 秒；已缓存则完全离线，不联网）。
+
+改完提示词模板后，记得把它同步进数据库，否则 DB 里的旧版本会继续生效：
+
+```powershell
+cd backend
+.venv\Scripts\python.exe manage.py sync_prompt_templates --dry-run   # 先看差异
+.venv\Scripts\python.exe manage.py sync_prompt_templates             # 再写入
+```
 
 ## 基准集怎么维护
 
@@ -58,6 +75,7 @@ experiments/
 
 ## 还没做的
 
-- 生成侧评估（有依据率 / 拒答率）——需要调 LLM，脚本未写
-- 分阶段性能（TTFT、各阶段耗时）——项目里已有 `run_experiments.py`，
-  但数据是在相似度公式修复前采集的，需要重跑
+- **答案正确性的人工评分**：现有指标只能衡量"贴不贴资料"和"拒没拒答"，
+  不能判断"答得对不对"。这是论文里最该补的一项。
+- **RAG vs 纯 LLM 的公平对比**：需要有对双方都成立的指标
+  （如"金标讲义关键术语覆盖率"），见 REPORT §9.5。
