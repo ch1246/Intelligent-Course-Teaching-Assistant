@@ -66,7 +66,6 @@ def fig_mastery():
 
     ax.set_xlabel("更新次数 n", fontsize=11)
     ax.set_ylabel("掌握度 m", fontsize=11)
-    ax.set_title("图4-1 掌握度更新曲线（双分支模型）", fontsize=12)
     ax.set_xlim(0, 15)
     ax.set_ylim(0, 1.02)
     ax.grid(True, alpha=0.3)
@@ -113,7 +112,6 @@ def fig_ablation():
     ax2.grid(True, axis="y", alpha=0.3)
     ax2.tick_params(axis="x", labelrotation=20, labelsize=9)
 
-    fig.suptitle("图6-1 检索策略消融（top_k=5，63 题）", fontsize=12)
     plt.tight_layout()
     plt.savefig(OUT / "retrieval_strategy_comparison.png", dpi=200, bbox_inches="tight")
     plt.close()
@@ -153,7 +151,6 @@ def fig_topk():
     ax2.grid(True, alpha=0.3)
     ax2.set_title("MRR", fontsize=11)
 
-    fig.suptitle("图6-2 Top-K 对检索指标的影响（63 题）", fontsize=12)
     plt.tight_layout()
     plt.savefig(OUT / "topk_comparison.png", dpi=200, bbox_inches="tight")
     plt.close()
@@ -183,9 +180,6 @@ def fig_threshold():
     ax2.tick_params(axis="y", labelcolor=C_BLUE)
     ax2.set_ylim(60, 100)
 
-    ax1.set_title("图6-3 相似度阈值：滤掉超纲题的同时会损失在库召回\n"
-                  "超纲题最高相似度 0.5456 > 在库题 top-1 均值 0.5405，没有阈值能同时保住召回与挡住超纲题",
-                  fontsize=11)
     ax1.grid(True, alpha=0.25)
     plt.tight_layout()
     plt.savefig(OUT / "threshold_tradeoff.png", dpi=200, bbox_inches="tight")
@@ -217,7 +211,6 @@ def fig_prompt_fix():
     ax.set_ylim(0, 100)
     ax.legend(fontsize=10)
     ax.grid(True, axis="y", alpha=0.3)
-    ax.set_title("图6-4 提示词加入引用要求前后的效果（64 题）", fontsize=12)
     plt.tight_layout()
     plt.savefig(OUT / "prompt_fix_comparison.png", dpi=200, bbox_inches="tight")
     plt.close()
@@ -274,7 +267,6 @@ def fig_rag_vs_llm():
     ax2.grid(True, axis="y", alpha=0.3)
     ax2.set_title("溯源与幻觉指标", fontsize=11)
 
-    fig.suptitle("图6-5 RAG 与纯 LLM 的生成质量对比（63 题，LLM 评委）", fontsize=12)
     plt.tight_layout()
     plt.savefig(OUT / "rag_vs_llm.png", dpi=200, bbox_inches="tight")
     plt.close()
@@ -304,7 +296,6 @@ def fig_hallucination_scope():
     ax.set_ylim(0, max(gold_r, gold_p, full_r, full_p) + 2.5)
     ax.legend(fontsize=9)
     ax.grid(True, axis="y", alpha=0.3)
-    ax.set_title("图6-10 同一批回答：参照范围改变后严重幻觉率发生反转", fontsize=11)
     plt.tight_layout()
     plt.savefig(OUT / "hallucination_reference_scope.png", dpi=200, bbox_inches="tight")
     plt.close()
@@ -336,7 +327,6 @@ def fig_e2e():
     ax.set_xlim(0, e2e * 1.02)
     ax.set_yticks([])
     ax.legend(fontsize=8.5, loc="upper center", bbox_to_anchor=(0.5, -0.18), ncol=2)
-    ax.set_title(f"图6-6 RAG 管线各阶段耗时（端到端约 {e2e:.0f}ms，LLM 占 96%+）", fontsize=11)
     ax.grid(True, axis="x", alpha=0.3)
     plt.tight_layout()
     plt.savefig(OUT / "e2e_phase_breakdown.png", dpi=200, bbox_inches="tight")
@@ -367,7 +357,6 @@ def fig_latency():
     ax.set_ylim(0, 1.6)
     ax.legend(fontsize=9)
     ax.grid(True, axis="y", alpha=0.3)
-    ax.set_title("图6-7 不同知识库规模与 top_k 下的检索耗时（不含查询编码）", fontsize=11)
     plt.tight_layout()
     plt.savefig(OUT / "vector_search_latency.png", dpi=200, bbox_inches="tight")
     plt.close()
@@ -387,7 +376,6 @@ def fig_embedding_batch():
                     xytext=(0, 8), ha="center", fontsize=8.5)
     ax.set_xlabel("批量大小", fontsize=10)
     ax.set_ylabel("单条平均耗时 (ms)", fontsize=10)
-    ax.set_title("图6-8 BGE 批量编码的单条平均耗时（CPU）", fontsize=11)
     ax.grid(True, alpha=0.3)
     plt.tight_layout()
     plt.savefig(OUT / "embedding_batch.png", dpi=200, bbox_inches="tight")
@@ -417,7 +405,6 @@ def fig_label_audit():
     ax.set_ylim(80, 102)
     ax.legend(fontsize=9)
     ax.grid(True, axis="y", alpha=0.3)
-    ax.set_title("图6-9 金标标注修正前后的检索指标", fontsize=11)
     plt.tight_layout()
     plt.savefig(OUT / "label_audit_impact.png", dpi=200, bbox_inches="tight")
     plt.close()

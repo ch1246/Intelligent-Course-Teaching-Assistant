@@ -32,7 +32,6 @@ fig, ax = plt.subplots(figsize=(14, 6))
 ax.set_xlim(0, 14)
 ax.set_ylim(0, 6)
 ax.axis('off')
-ax.set_title('图1-1  基于RAG的大模型智能教学助手系统流程图', fontsize=14, fontweight='bold', pad=20)
 
 # Row 1: main flow
 draw_box(ax, 0.2, 4.5, 1.8, 0.8, u'学生提问\n(Query)', '#2ecc71', 'white', 10)
@@ -74,7 +73,6 @@ fig, ax = plt.subplots(figsize=(12, 4))
 ax.set_xlim(0, 12)
 ax.set_ylim(0, 4)
 ax.axis('off')
-ax.set_title(u'图2-1  定长滑动窗口分块算法示意图 (chunk_size=500, overlap=50)', fontsize=13, fontweight='bold', pad=15)
 
 # Original text bar
 ax.barh(3.2, 10, height=0.5, left=0.5, color='#ecf0f1', edgecolor='#bdc3c7', linewidth=1.5)
@@ -118,7 +116,6 @@ fig, ax = plt.subplots(figsize=(6, 10))
 ax.set_xlim(0, 6)
 ax.set_ylim(0, 10)
 ax.axis('off')
-ax.set_title(u'图2-2  文本向量化与L2归一化流程', fontsize=13, fontweight='bold', pad=15)
 
 boxes = [
     (1.5, 8.8, 3.0, 0.7, u'输入文本 t', '#2ecc71'),
@@ -188,7 +185,6 @@ fig, ax = plt.subplots(figsize=(14, 5))
 ax.set_xlim(0, 14)
 ax.set_ylim(0, 5)
 ax.axis('off')
-ax.set_title(u'图3-1  RAG管线四阶段架构设计', fontsize=14, fontweight='bold', pad=15)
 
 stages = [
     (0.3, 1.5, 2.8, 2.5, u'检索 Retrieve', '#3498db',
@@ -227,7 +223,6 @@ fig, ax = plt.subplots(figsize=(8, 12))
 ax.set_xlim(0, 8)
 ax.set_ylim(0, 12)
 ax.axis('off')
-ax.set_title(u'图3-2  上下文压缩算法流程图', fontsize=14, fontweight='bold', pad=15)
 
 # Start
 draw_box(ax, 2.5, 11.0, 3.0, 0.6, u'开始: 计算总Token数 T_total', '#2ecc71', 'white', 10)
@@ -297,7 +292,6 @@ fig, ax = plt.subplots(figsize=(12, 8))
 ax.set_xlim(0, 12)
 ax.set_ylim(0, 8)
 ax.axis('off')
-ax.set_title(u'图5-1  系统总体架构图', fontsize=14, fontweight='bold', pad=15)
 
 # Layer 1: Presentation
 layer1 = mpatches.FancyBboxPatch((0.3, 6.2), 11.4, 1.5, boxstyle="round,pad=0.05",
