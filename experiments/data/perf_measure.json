@@ -1,0 +1,26 @@
+{
+  "queries": 12,
+  "embed_ms_mean": 121.91,
+  "embed_ms_median": 122.18,
+  "assemble_ms_mean": 11.654,
+  "retrieval": {
+    "test_experiment": {
+      "chunks": 20,
+      "latency_ms": {
+        "3": 0.875,
+        "5": 0.796,
+        "8": 1.096,
+        "10": 1.068
+      }
+    },
+    "course_2": {
+      "chunks": 112,
+      "latency_ms": {
+        "3": 0.731,
+        "5": 0.752,
+        "8": 0.759,
+        "10": 0.85
+      }
+    }
+  }
+}

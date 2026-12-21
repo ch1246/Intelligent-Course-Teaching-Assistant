@@ -56,7 +56,7 @@ draw_arrow(ax, 8.3, 4.5, 8.5, 3.6, '#555', '->')
 draw_arrow(ax, 4.25, 3.6, 4.25, 4.5, '#9b59b6', '->')
 
 # Row 3: memory update
-draw_box(ax, 9.8, 1.2, 2.2, 0.8, u'知识点提取\n+掌握度衰减', '#1abc9c', 'white', 9)
+draw_box(ax, 9.8, 1.2, 2.2, 0.8, u'知识点提取\n+掌握度更新', '#1abc9c', 'white', 9)
 draw_box(ax, 12.3, 1.2, 1.4, 0.8, u'更新\n学生画像', '#1abc9c', 'white', 9)
 draw_arrow(ax, 10.9, 4.5, 10.9, 2.0, '#1abc9c', '->')
 draw_arrow(ax, 12.0, 1.6, 12.3, 1.6)
@@ -198,7 +198,7 @@ stages = [
     (6.7, 1.5, 2.8, 2.5, u'生成 Generate', '#e74c3c',
      [u'输入: p, q', u'', u'1. LLM调用', u'2. SSE流式输出', u'', u'', u'输出: 回答 y']),
     (9.9, 1.5, 2.8, 2.5, u'记忆 Memory', '#1abc9c',
-     [u'输入: q, y', u'', u'1. 知识点提取', u'2. 掌握度衰减', u'3. 画像更新', u'', u'输出: M\' (更新画像)']),
+     [u'输入: q, y', u'', u'1. 知识点提取', u'2. 掌握度更新', u'3. 画像更新', u'', u'输出: M\' (更新画像)']),
 ]
 
 for x, y, w, h, title, color, lines in stages:
@@ -317,7 +317,7 @@ ax.text(5.5, 5.95, u'REST API / SSE', fontsize=9, color='#555', ha='center')
 layer2 = mpatches.FancyBboxPatch((0.3, 4.0), 11.4, 1.7, boxstyle="round,pad=0.05",
                                   facecolor='#9b59b6', edgecolor='#8e44ad', linewidth=2, alpha=0.15)
 ax.add_patch(layer2)
-ax.text(0.5, 5.5, u'应用层 (Django 5 + DRF)', fontsize=11, fontweight='bold', color='#8e44ad')
+ax.text(0.5, 5.5, u'应用层 (Django 6 + DRF)', fontsize=11, fontweight='bold', color='#8e44ad')
 modules2 = [u'用户认证', u'课程管理', u'RAG管线', u'提示词引擎', u'上下文引擎', u'链路追踪']
 for i, m in enumerate(modules2):
     draw_box(ax, 0.6 + i * 1.85, 4.15, 1.65, 0.55, m, '#9b59b6', 'white', 8)
@@ -342,8 +342,8 @@ for x in [3.5, 8.5]:
 layer4 = mpatches.FancyBboxPatch((0.3, 0.2), 11.4, 1.3, boxstyle="round,pad=0.05",
                                   facecolor='#e74c3c', edgecolor='#c0392b', linewidth=2, alpha=0.15)
 ax.add_patch(layer4)
-ax.text(0.5, 1.3, u'服务层', fontsize=11, fontweight='bold', color='#c0392b')
-draw_box(ax, 1.0, 0.35, 4.0, 0.6, u'LLM服务 (DeepSeek/阿里百炼)', '#e74c3c', 'white', 9)
+ax.text(0.5, 1.3, u'服务层（LangChain 封装）', fontsize=11, fontweight='bold', color='#c0392b')
+draw_box(ax, 1.0, 0.35, 4.0, 0.6, u'LLM服务 (DeepSeek-chat)', '#e74c3c', 'white', 9)
 draw_box(ax, 6.5, 0.35, 4.5, 0.6, u'Embedding服务 (BGE-large-zh-v1.5)', '#e74c3c', 'white', 9)
 
 plt.tight_layout()
@@ -365,7 +365,7 @@ ax1.set_title(u'文档索引流程', fontsize=13, fontweight='bold', color='#349
 
 steps_left = [
     (1.0, 7.8, u'教师上传文档\n(PDF/Word/PPT/MD)', '#2ecc71'),
-    (1.0, 6.5, u'文本提取\n(PyPDF2/python-docx/pptx)', '#3498db'),
+    (1.0, 6.5, u'文本读取（UTF-8）\n二进制解析待接入', '#3498db'),
     (1.0, 5.2, u'LLM生成文档摘要\n(150-300字)', '#e74c3c'),
     (1.0, 3.9, u'定长滑动窗口分块\n(chunk_size=500, overlap=50)', '#3498db'),
     (1.0, 2.6, u'BGE模型向量化\n(1024维, L2归一化)', '#9b59b6'),
