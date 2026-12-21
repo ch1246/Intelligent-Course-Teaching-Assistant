@@ -1265,6 +1265,7 @@ export default {
     filterSemester: "学期筛选",
     foundCourses: "共 {count} 门课程",
     noCourseFound: "未找到匹配的课程",
+    studentOnly: "选课申请仅对学生账号开放，教师和管理员账号不能申请选课。",
   },
   _courseStats: {
     chatStats: "对话次数统计",

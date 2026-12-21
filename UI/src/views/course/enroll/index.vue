@@ -146,6 +146,10 @@ const getCapacityColor = (course: CatalogCourse): string => {
 };
 
 const handleEnroll = async (course: CatalogCourse) => {
+  if (!isStudent.value) {
+    ElMessage.warning(t("_courseEnroll.studentOnly"));
+    return;
+  }
   if (isEnrolled(course.id)) {
     ElMessage.warning(t("_courseEnroll.alreadyEnrolled"));
     return;
@@ -210,10 +214,12 @@ onMounted(async () => {
     const rawCourses: any[] = coursesRes.data || [];
     catalogCourses.value = rawCourses.map(mapCatalogCourse);
 
-    // Load my enrollments
-    const enrollRes = await http.get<httpNs.Response<any[]>>("/course/enroll");
-    const enrollList: any[] = enrollRes.data || [];
-    enrolledIds.value = new Set(enrollList.map((e: any) => e.course));
+    // 选课记录只有学生有：教师/管理员调用 /course/enroll 会返回 403
+    if (isStudent.value) {
+      const enrollRes = await http.get<httpNs.Response<any[]>>("/course/enroll");
+      const enrollList: any[] = enrollRes.data || [];
+      enrolledIds.value = new Set(enrollList.map((e: any) => e.course));
+    }
 
     // Set default filter after data is loaded
     if (shouldDefaultFilter.value) {
@@ -223,7 +229,7 @@ onMounted(async () => {
       }
     }
   } catch (e: any) {
-    error.value = e?.message || String(e);
+    error.value = e?.response?.data?.message || e?.message || String(e);
   } finally {
     loading.value = false;
   }
@@ -241,6 +247,16 @@ onMounted(async () => {
       closable
       style="margin-bottom: 16px"
       @close="error = ''"
+    />
+
+    <!-- 非学生账号提示：选课申请仅对学生开放 -->
+    <el-alert
+      v-if="!isStudent"
+      type="info"
+      :title="$t('_courseEnroll.studentOnly')"
+      show-icon
+      :closable="false"
+      style="margin-bottom: 16px"
     />
 
     <!-- Header -->
@@ -403,32 +419,34 @@ onMounted(async () => {
                 :color="isFull(course) && !isEnrolled(course.id) ? 'var(--tk-color-danger)' : 'var(--tk-color-primary)'"
               />
             </div>
-            <el-button
-              v-if="isEnrolled(course.id)"
-              type="success"
-              disabled
-              :icon="Check"
-              round
-              size="small"
-              class="action-btn"
-            >
-              {{ $t("_courseEnroll.enrolled") }}
-            </el-button>
-            <el-button v-else-if="isFull(course)" type="danger" disabled round size="small" class="action-btn">
-              {{ $t("_courseEnroll.fullCapacity") }}
-            </el-button>
-            <el-button
-              v-else
-              type="primary"
-              :loading="enrolling.has(course.id)"
-              :icon="School"
-              round
-              size="small"
-              class="action-btn"
-              @click="handleEnroll(course)"
-            >
-              {{ $t("_courseEnroll.applyToJoin") }}
-            </el-button>
+            <template v-if="isStudent">
+              <el-button
+                v-if="isEnrolled(course.id)"
+                type="success"
+                disabled
+                :icon="Check"
+                round
+                size="small"
+                class="action-btn"
+              >
+                {{ $t("_courseEnroll.enrolled") }}
+              </el-button>
+              <el-button v-else-if="isFull(course)" type="danger" disabled round size="small" class="action-btn">
+                {{ $t("_courseEnroll.fullCapacity") }}
+              </el-button>
+              <el-button
+                v-else
+                type="primary"
+                :loading="enrolling.has(course.id)"
+                :icon="School"
+                round
+                size="small"
+                class="action-btn"
+                @click="handleEnroll(course)"
+              >
+                {{ $t("_courseEnroll.applyToJoin") }}
+              </el-button>
+            </template>
           </div>
         </div>
       </div>

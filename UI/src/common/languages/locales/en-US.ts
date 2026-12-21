@@ -1274,6 +1274,7 @@ export default {
     filterSemester: "Semester",
     foundCourses: "{count} courses found",
     noCourseFound: "No matching courses found",
+    studentOnly: "Course enrollment is only available to student accounts.",
   },
   _courseStats: {
     chatStats: "Chat Statistics",
