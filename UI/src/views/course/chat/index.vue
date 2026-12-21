@@ -560,6 +560,30 @@ const renderMarkdown = (content: string): string => {
   // 还原 HTML 实体，让 KaTeX 看到原始的 < > &
   const unescapeForMath = (s: string) => s.replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&amp;/g, "&");
 
+  // 内联格式：普通段落、引用块内部、表格单元格都要走这里。
+  // 引用块与表格会先被 keep() 暂存，若不在暂存前处理，里面的 **粗体** / $公式$
+  // 就会以原文显示（旧实现正是如此）。
+  const renderInline = (s: string): string => {
+    s = s.replace(/`([^`\n]+)`/g, '<code class="inline-code">$1</code>');
+    s = s.replace(/\*\*([^*]+?)\*\*/g, "<strong>$1</strong>");
+    s = s.replace(/(^|[^*\w])\*([^*\n]+?)\*(?![*\w])/g, "$1<em>$2</em>");
+    s = s.replace(/~~([^~\n]+?)~~/g, "<del>$1</del>");
+    s = s.replace(
+      /\[([^\]\n]+?)\]\((https?:\/\/[^)\s]+?)\)/g,
+      '<a class="md-link" href="$2" target="_blank" rel="noopener noreferrer">$1</a>'
+    );
+    s = s.replace(/(?<!\$)\$(?!\$)((?:[^$\\]|\\.)+?)\$(?!\d)/g, (_m: string, tex: string) => {
+      try {
+        return keep(
+          `<span class="latex-inline">${katex.renderToString(unescapeForMath(tex.trim()), { throwOnError: false, strict: false })}</span>`
+        );
+      } catch {
+        return keep(`<span class="latex-inline">$${tex}$</span>`);
+      }
+    });
+    return s;
+  };
+
   // 2a. 代码块 ```lang ... ```
   html = html.replace(/```(\w*)\n?([\s\S]*?)```/g, (_m: string, lang: string, code: string) => {
     const langLabel = lang || "text";
@@ -607,14 +631,14 @@ const renderMarkdown = (content: string): string => {
 
     const aligns = sep.map(c => (c.startsWith(":") && c.endsWith(":") ? "center" : c.endsWith(":") ? "right" : "left"));
     const head = cellsOf(rows[0])
-      .map((c, i) => `<th style="text-align:${aligns[i] ?? "left"}">${c}</th>`)
+      .map((c, i) => `<th style="text-align:${aligns[i] ?? "left"}">${renderInline(c)}</th>`)
       .join("");
     const body = rows
       .slice(2)
       .map(
         r =>
           `<tr>${cellsOf(r)
-            .map((c, i) => `<td style="text-align:${aligns[i] ?? "left"}">${c}</td>`)
+            .map((c, i) => `<td style="text-align:${aligns[i] ?? "left"}">${renderInline(c)}</td>`)
             .join("")}</tr>`
       )
       .join("");
@@ -629,8 +653,8 @@ const renderMarkdown = (content: string): string => {
       .split("\n")
       .map(l => l.replace(/^&gt;[ ]?/, ""))
       .filter(l => l.trim())
-      .join("<br>");
-    return keep(`<blockquote class="md-quote">${inner}</blockquote>`);
+      .join("\n");
+    return keep(`<blockquote class="md-quote">${renderInline(inner).replace(/\n/g, "<br>")}</blockquote>`);
   });
 
   // 7. 无序列表
@@ -653,26 +677,8 @@ const renderMarkdown = (content: string): string => {
     return `<ol class="md-list">${items}</ol>`;
   });
 
-  // 8. 内联格式
-  html = html.replace(/`([^`\n]+)`/g, '<code class="inline-code">$1</code>');
-  html = html.replace(/\*\*([^*]+?)\*\*/g, "<strong>$1</strong>");
-  html = html.replace(/(^|[^*\w])\*([^*\n]+?)\*(?![*\w])/g, "$1<em>$2</em>");
-  html = html.replace(/~~([^~\n]+?)~~/g, "<del>$1</del>");
-  html = html.replace(
-    /\[([^\]\n]+?)\]\((https?:\/\/[^)\s]+?)\)/g,
-    '<a class="md-link" href="$2" target="_blank" rel="noopener noreferrer">$1</a>'
-  );
-
-  // 8b. 行内公式 $...$
-  html = html.replace(/(?<!\$)\$(?!\$)((?:[^$\\]|\\.)+?)\$(?!\d)/g, (_m: string, tex: string) => {
-    try {
-      return keep(
-        `<span class="latex-inline">${katex.renderToString(unescapeForMath(tex.trim()), { throwOnError: false, strict: false })}</span>`
-      );
-    } catch {
-      return keep(`<span class="latex-inline">$${tex}$</span>`);
-    }
-  });
+  // 8. 内联格式（普通段落；引用块、表格单元格已在各自处理时渲染）
+  html = renderInline(html);
 
   // 9. 换行 —— 最后一步，前面所有块级正则都依赖 \n 作为边界
   html = html.replace(/\n/g, "<br>");
