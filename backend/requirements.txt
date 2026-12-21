@@ -1,4 +1,4 @@
-﻿django>=5.0,<7.0
+django>=5.0,<7.0
 djangorestframework>=3.15
 djangorestframework-simplejwt>=5.5
 django-cors-headers>=4.5
@@ -11,6 +11,10 @@ openpyxl>=3.1
 jinja2>=3.1
 python-dotenv>=1.0
 tiktoken>=0.5
+
+# 课件文本解析（PPTX / PDF）
+python-pptx>=1.0
+pypdf>=4.0
 
 # LangChain 集成
 langchain>=0.3

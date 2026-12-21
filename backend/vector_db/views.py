@@ -15,6 +15,7 @@ from services.rag_service import (
     index_documents,
     summarize_document,
 )
+from services.document_parser import DocumentParseError, extract_text
 from services.search import search_filter
 
 logger = logging.getLogger(__name__)
@@ -195,15 +196,25 @@ def reindex(request, pk):
             if not os.path.exists(uf.stored_path):
                 skipped.append(f"{uf.original_name}(文件不存在)")
                 continue
-            with open(uf.stored_path, "r", encoding="utf-8", errors="ignore") as fh:
-                content = fh.read()
+            try:
+                content = extract_text(uf.stored_path)
+            except DocumentParseError as e:
+                # ppt/doc 等暂不支持的格式、损坏文件、解析库缺失：跳过并记录原因，
+                # 不再像旧实现那样把二进制内容当 UTF-8 读成乱码灌进向量库。
+                skipped.append(f"{uf.original_name}({e})")
+                continue
+            except Exception as e:  # noqa: BLE001 - 单个文件失败不应中断整个重建
+                logger.warning("解析 %s 失败", uf.original_name, exc_info=True)
+                skipped.append(f"{uf.original_name}(解析失败: {e})")
+                continue
             if not content.strip():
                 skipped.append(f"{uf.original_name}(内容为空)")
                 continue
 
             documents.append(content)
             metadatas.append({"source": uf.original_name, "file_id": str(uf.id)})
-            ids_list.append(str(uf.id))
+            # 沿用既有知识库的 id 方案（file_<id>_chunk_<j>），重建后 id 不变
+            ids_list.append(f"file_{uf.id}")
 
             # 摘要优先复用库里已有的，避免每次重建都重新调用 LLM
             summary = (uf.summary or "").strip()
